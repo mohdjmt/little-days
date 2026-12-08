@@ -54,6 +54,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .top .nm{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;line-height:1.15}
 .top .ag{font-size:14px;font-weight:700}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
+.lang{display:flex;background:var(--card);border-radius:999px;padding:3px;gap:2px}
+.lang button{border:0;background:none;min-height:38px;padding:0 10px;border-radius:999px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.flag{display:block;border-radius:2px;box-shadow:0 0 0 1px #0002;flex:none}
 .demo{background:var(--acc);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
 .demo button{background:#fff;color:#33203a;border:0;border-radius:999px;padding:3px 12px;margin-left:6px;font-weight:800;font-size:13px;min-height:28px}
 </style>
@@ -64,7 +68,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div class="nm" id="hd-name">Your baby</div>
       <div class="ag" id="hd-age"></div>
     </div>
-    <button class="icon-btn" data-act="edit" aria-label="Edit baby details">
+    <div class="lang" role="group" aria-label="Language" data-i18n-aria="langAria"><button data-act="lang" data-l="en" aria-pressed="true" lang="en"><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>EN</button><button data-act="lang" data-l="fr" aria-pressed="false" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="17" height="11" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR</button></div>
+    <button class="icon-btn" data-act="edit" aria-label="Edit baby details" data-i18n-aria="editAria">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
     </button>
   </div>
@@ -81,11 +86,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <div class="inst" id="inst" hidden>
   <img src="icons/icon-192.png" alt="">
-  <div class="t"><b>Install Little Days</b><span id="inst-sub">Add it to your home screen — works offline.</span></div>
+  <div class="t"><b data-i18n="instT">Install Little Days</b><span id="inst-sub">Add it to your home screen — works offline.</span></div>
   <button class="go" id="inst-go">Install</button>
-  <button class="x" id="inst-x" aria-label="Not now">×</button>
+  <button class="x" id="inst-x" aria-label="Not now" data-i18n-aria="notNow">×</button>
 </div>
-<div class="demo" id="demo" hidden>Showing a 3-week-old example. <button data-act="edit">Add your baby</button></div>
+<div class="demo" id="demo" hidden><span data-i18n="demo">Showing a 3-week-old example.</span> <button data-act="edit" data-i18n="addBaby">Add your baby</button></div>
 
 <!-- TODAY -->
 <style>
@@ -129,13 +134,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div id="hero-txt"></div>
   </div></div>
   <div class="wrap">
-    <div class="sec-h"><h2>Today's log</h2><span class="small mute" id="log-date"></span></div>
+    <div class="sec-h"><h2 data-i18n="hLog">Today's log</h2><span class="small mute" id="log-date"></span></div>
     <div class="log" id="log"></div>
-    <div class="sec-h"><h2>Today's focus</h2><button class="link" data-act="go-tl">Full timeline</button></div>
+    <div class="sec-h"><h2 data-i18n="hFocus">Today's focus</h2><button class="link" data-act="go-tl" data-i18n="fullTl">Full timeline</button></div>
     <div class="card focus" id="focus"></div>
-    <div class="sec-h"><h2>Duties</h2><button class="link" data-act="tab" data-v="duties">Open checklist</button></div>
+    <div class="sec-h"><h2 data-i18n="hDuties">Duties</h2><button class="link" data-act="tab" data-v="duties" data-i18n="openList">Open checklist</button></div>
     <div class="card" id="dprog"></div>
-    <div class="sec-h"><h2>Coming up next</h2><button class="link" data-act="tab" data-v="milestones">All milestones</button></div>
+    <div class="sec-h"><h2 data-i18n="hNext">Coming up next</h2><button class="link" data-act="tab" data-v="milestones" data-i18n="allMs">All milestones</button></div>
     <div class="card" id="nextms"></div>
     <div class="fact" id="tfact"></div>
   </div>
@@ -173,8 +178,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <section class="view" id="v-duties" hidden><div class="wrap">
   <div class="seg" role="group" aria-label="Duties view">
-    <button data-act="dseg" data-s="check">Today's checklist</button>
-    <button data-act="dseg" data-s="time">Timeline</button>
+    <button data-act="dseg" data-s="check" data-i18n="segCheck">Today's checklist</button>
+    <button data-act="dseg" data-s="time" data-i18n="segTime">Timeline</button>
   </div>
   <div id="d-check"></div>
   <div id="d-time" hidden></div>
@@ -207,15 +212,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <section class="view" id="v-milestones" hidden><div class="wrap">
   <div class="agebox">
-    <div class="t"><span>Showing age: <span id="ms-age"></span></span><button class="rs" data-act="ms-reset" id="ms-rs" hidden>Back to baby</button></div>
-    <input type="range" id="ms-slider" min="0" max="730" step="7" aria-label="Choose an age to explore milestones">
+    <div class="t"><span><span data-i18n="showAge">Showing age:</span> <span id="ms-age"></span></span><button class="rs" data-act="ms-reset" id="ms-rs" hidden data-i18n="backBaby">Back to baby</button></div>
+    <input type="range" id="ms-slider" min="0" max="730" step="7" aria-label="Choose an age to explore milestones" data-i18n-aria="sliderAria">
     <div class="small mute" id="ms-corr"></div>
   </div>
-  <div class="sec-h"><h2>Next up in each area</h2></div>
+  <div class="sec-h"><h2 data-i18n="hNextArea">Next up in each area</h2></div>
   <div class="nx" id="ms-next"></div>
   <div class="chips" id="ms-cats"></div>
   <div class="path" id="ms-path"></div>
-  <p class="note">Each milestone shows the age by which most babies (about 3 in 4) do it, based on CDC and AAP checklists. Tap one to tick it off. Every baby grows at their own pace. If baby was born early, the app uses corrected age. If you're worried, or baby stops doing something they could do, talk to your pediatrician — early support makes a real difference.</p>
+  <p class="note" data-i18n="msNote">Each milestone shows the age by which most babies (about 3 in 4) do it, based on CDC and AAP checklists. Tap one to tick it off. Every baby grows at their own pace. If baby was born early, the app uses corrected age. If you're worried, or baby stops doing something they could do, talk to your pediatrician — early support makes a real difference.</p>
 </div></section>
 
 <!-- BABY'S WORLD -->
@@ -259,8 +264,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <section class="view" id="v-tips" hidden><div class="wrap">
   <div class="alert">
-    <h2>Call your doctor now or go to the ER if baby has…</h2>
-    <ul>
+    <h2 data-i18n="alertH">Call your doctor now or go to the ER if baby has…</h2>
+    <ul data-i18n-html="alertList">
       <li>A temperature of 38.0°C or higher and is under 3 months old</li>
       <li>Fast, hard or noisy breathing, pauses in breathing, or blue or grey lips</li>
       <li>Floppiness, is very hard to wake, or a weak or high-pitched cry that won't stop</li>
@@ -270,12 +275,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <li>Redness spreading, pus or a bad smell around the cord</li>
       <li>A seizure, or anything that makes you feel something is very wrong</li>
     </ul>
-    <div class="em">Emergency in the UAE: call 998 for an ambulance.</div>
+    <div class="em" data-i18n="alertEm">Emergency in the UAE: call 998 for an ambulance.</div>
   </div>
   <div class="chips" id="tp-cats"></div>
-  <label class="tog"><input type="checkbox" id="tp-age" checked> Only tips for baby's age</label>
+  <label class="tog"><input type="checkbox" id="tp-age" checked> <span data-i18n="tipsAge">Only tips for baby's age</span></label>
   <div id="tips"></div>
-  <p class="note">General guidance from AAP, WHO and CDC advice — not a substitute for your pediatrician, who knows your baby.</p>
+  <p class="note" data-i18n="tipsNote">General guidance from AAP, WHO and CDC advice — not a substitute for your pediatrician, who knows your baby.</p>
 </div></section>
 </main>
 
@@ -297,43 +302,44 @@ nav button[aria-current=page]{color:var(--acc)}
 .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
 </style>
 <nav aria-label="Sections"><div class="in">
-  <button data-act="tab" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
-  <button data-act="tab" data-v="duties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Duties</button>
-  <button data-act="tab" data-v="milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M18 2v3h3"/></svg>Milestones</button>
-  <button data-act="tab" data-v="world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Baby's world</button>
-  <button data-act="tab" data-v="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>Tips</button>
+  <button data-act="tab" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i18n="nToday">Today</span></button>
+  <button data-act="tab" data-v="duties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span data-i18n="nDuties">Duties</span></button>
+  <button data-act="tab" data-v="milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M18 2v3h3"/></svg><span data-i18n="nMs">Milestones</span></button>
+  <button data-act="tab" data-v="world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="nWorld">Baby's world</span></button>
+  <button data-act="tab" data-v="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg><span data-i18n="nTips">Tips</span></button>
 </div></nav>
 
 <div class="sheet" id="sheet" hidden>
   <form class="box" id="pf" role="dialog" aria-modal="true" aria-labelledby="pf-t">
-    <h2 id="pf-t">About your baby</h2>
-    <label class="f"><span>Baby's name</span><input id="pf-name" autocomplete="off" maxlength="40" placeholder="e.g. Layla"></label>
-    <label class="f"><span>Date of birth</span><input id="pf-birth" type="date" required></label>
-    <label class="f"><span>Due date (optional)</span><input id="pf-due" type="date"><small>Add this if baby arrived 2+ weeks early — milestones will use corrected age.</small></label>
-    <div class="f"><span>Feeding</span><div class="seg" style="grid-template-columns:repeat(3,1fr);margin:0" role="group" aria-label="Feeding">
-      <button type="button" data-act="ftype" data-f="breast">Breast</button>
-      <button type="button" data-act="ftype" data-f="formula">Formula</button>
-      <button type="button" data-act="ftype" data-f="mixed">Mixed</button>
+    <h2 id="pf-t" data-i18n="pfT">About your baby</h2>
+    <label class="f"><span data-i18n="pfName">Baby's name</span><input id="pf-name" autocomplete="off" maxlength="40" placeholder="e.g. Layla" data-i18n-ph="pfNamePh"></label>
+    <label class="f"><span data-i18n="pfBirth">Date of birth</span><input id="pf-birth" type="date" required></label>
+    <label class="f"><span data-i18n="pfDue">Due date (optional)</span><input id="pf-due" type="date"><small data-i18n="pfDueHelp">Add this if baby arrived 2+ weeks early — milestones will use corrected age.</small></label>
+    <div class="f"><span data-i18n="pfFeed">Feeding</span><div class="seg" style="grid-template-columns:repeat(3,1fr);margin:0" role="group" aria-label="Feeding">
+      <button type="button" data-act="ftype" data-f="breast" data-i18n="fBreast">Breast</button>
+      <button type="button" data-act="ftype" data-f="formula" data-i18n="fFormula">Formula</button>
+      <button type="button" data-act="ftype" data-f="mixed" data-i18n="fMixed">Mixed</button>
     </div></div>
     <div class="err" id="pf-err"></div>
-    <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div>
-    <p class="small mute" id="pf-note">Everything stays private on this device — nothing is sent anywhere.</p>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close" data-i18n="cancel">Cancel</button><button class="btn" type="submit" data-i18n="save">Save</button></div>
+    <p class="small mute" id="pf-note" data-i18n="pfNote">Everything stays private on this device — nothing is sent anywhere.</p>
   </form>
 </div>
 
 <div class="sheet" id="ios" hidden>
   <div class="box ios" role="dialog" aria-modal="true" aria-labelledby="ios-t">
-    <h2 id="ios-t">Add Little Days to your iPhone</h2>
-    <ol>
+    <h2 id="ios-t" data-i18n="iosT">Add Little Days to your iPhone</h2>
+    <ol data-i18n-html="iosSteps">
       <li>Make sure this page is open in <b>Safari</b>.</li>
       <li>Tap the <b>Share</b> button <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> at the bottom (or top) of the screen.</li>
       <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
       <li>Tap <b>Add</b>. Little Days will appear on your home screen like any other app.</li>
     </ol>
-    <div class="acts"><button type="button" class="btn" data-act="ios-close">Got it</button></div>
+    <div class="acts"><button type="button" class="btn" data-act="ios-close" data-i18n="gotIt">Got it</button></div>
   </div>
 </div>
 
+<script src="fr.js"></script>
 <script>
 {
 /* ---------- CONTENT ---------- */
@@ -457,6 +463,61 @@ const TIPS=[
 ['mom',0,800,'Share the load','Hand over a feed, a bath or a walk. Taking breaks makes you a better parent, not a worse one.']
 ];
 
+/* ---------- LANGUAGE ---------- */
+const UI_EN={
+ day:n=>n===1?'1 day':n+' days',week:n=>n===1?'1 week':n+' weeks',month:n=>n===1?'1 month':n+' months',year:n=>n===1?'1 year':n+' years',and:', ',
+ old:s=>s+' old',corrected:' · corrected ',beforeDue:'before due date',
+ isOld:(n,s)=>n+' is '+s+' old',stage:'Stage: ',
+ feeds:'Feeds',wet:'Wet',poop:'Poop',tummy:'Tummy time',floor:'Floor play',
+ addFeed:'+ Feed',addWet:'+ Wet',addPoop:'+ Poop',undo:'Undo',
+ last:s=>'Last '+s,noFeeds:'No feeds yet',
+ justNow:'just now',minAgo:m=>m+' min ago',hAgo:(h,m)=>h+' h '+m+' min ago',
+ feedT:['Typical 8–12','Typical 6–8','Plus meals'],
+ goalDay:n=>'Goal for day '+n,palePee:'Pale, frequent pee is good',
+ dirty:['Black, sticky','Turning green','Usually 1–4, tan','Usually 3+, yellow','Varies — some go days'],
+ tum:['Build up slowly','Short, watched sessions','Rolling, crawling, cruising'],
+ doneToday:(c,n)=>c+' of '+n+' done today',allDone:'All done — wonderful work, mama.',tickHint:'Tick them off in the Duties tab.',
+ aroundNow:'Around now, baby may…',nextUp:'Next up',dyk:'Did you know?',
+ fromBirth:'From birth',around2w:'Around 2 weeks',around1m:'Around 1 month',aroundM:m=>'Around '+m+' months',
+ anyNow:'Any time now',inD:n=>'In about '+n+' days',inW:n=>'In about '+n+' weeks',inM:n=>'In about '+n+' months',
+ thingsToday:(s,n)=>s+' old — '+n+' things for today',doneReset:c=>c+' done · ticks reset each morning',
+ here:'You are here',funFact:'Fun fact:',
+ tummyA:'Start with 3–5 minutes, 2–3 times a day, while baby is awake and watched. Build up to 15–30 minutes in total by about 7 weeks.',
+ tummyB:'Aim for at least 30 minutes a day in short, supervised sessions while awake, until baby is on the move.',
+ corrAge:w=>'Using corrected age — baby arrived '+w+' weeks early.',slideHint:'Slide to peek at any age up to 2 years.',
+ caught:'All caught up!',aroundChip:'Around now',level:(a,b)=>'level '+a+' of '+b,doneOn:d=>'Done '+d,tapWhen:' · tap when baby does it',nextTag:'Next',
+ nowChip:' · now',whereNow:n=>' · where '+n+' is now',seesYou:'How baby sees you',illus:'Illustration only — an impression of sharpness and colour at this stage.',hearing:'Hearing',feeling:'Feeling and knowing',superpower:'Superpower',tumT:'Tummy size',tumD:'How much fits per feed — tiny tummies mean frequent feeds.',tumL:[['Day 1','Cherry'],['Day 3','Walnut'],['Day 7','Apricot'],['1 month','Egg']],
+ play:'Play ideas',tips4:'4 tips for this stage',all:'All',noTips:'No tips in this group for baby\'s age — untick the box to see all.',
+ errBirth:'Please add the date of birth.',errFuture:'Date of birth can\'t be in the future.',errDue:'Please check the due date.',
+ baby:'Baby',yourBaby:'Your baby',baby2:'baby',
+ yearProg:n=>'Year '+n+' progress',yearDot:n=>'Year '+n+' · ',dayW:'Day',pctYear:(p,n)=>p+'% of year '+n,
+ instSub:'Add it to your home screen — works offline.',instSubIOS:'Add it to your home screen in 3 taps.',install:'Install',showMe:'Show me',loc:undefined
+};
+const FR=window.LD_FR||null;
+let lang='en';
+try{lang=localStorage.getItem('ld-lang')||(/^fr/i.test(navigator.language||'')?'fr':'en')}catch(e){}
+if(!FR||(lang!=='fr'&&lang!=='en'))lang=FR&&lang==='fr'?'fr':'en';
+const isFr=()=>lang==='fr';
+const U=k=>(isFr()&&FR.ui[k]!==undefined?FR.ui:UI_EN)[k];
+const catName=c=>isFr()?FR.cats[c]:CATS[c][0];
+const dTx=d=>isFr()&&FR.duties[d[0]]?FR.duties[d[0]]:[d[4],d[5],d[6]];
+const tTx=i=>isFr()?FR.tl[i]:TL[i].slice(2);
+const mTx=m=>(isFr()&&FR.ms[m[0]])||m[3];
+const sTx=i=>isFr()?{...STAGES[i],...FR.stages[i]}:STAGES[i];
+const pTx=i=>isFr()?FR.tips[i]:TIPS[i].slice(3);
+const ORIG={};
+function applyStatic(){
+  document.documentElement.lang=lang;
+  const st=isFr()?FR.st:{};
+  const go=(attr,get,set)=>{const m=ORIG[attr]||(ORIG[attr]=new WeakMap());
+    document.querySelectorAll('['+attr+']').forEach(el=>{const k=el.getAttribute(attr);if(!m.has(el))m.set(el,get(el));set(el,st[k]!=null?st[k]:m.get(el))})};
+  go('data-i18n',e=>e.textContent,(e,v)=>{e.textContent=v});
+  go('data-i18n-html',e=>e.innerHTML,(e,v)=>{e.innerHTML=v});
+  go('data-i18n-aria',e=>e.getAttribute('aria-label'),(e,v)=>e.setAttribute('aria-label',v));
+  go('data-i18n-ph',e=>e.getAttribute('placeholder'),(e,v)=>e.setAttribute('placeholder',v));
+  document.querySelectorAll('[data-act=lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+}
+
 /* ---------- STATE ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -469,23 +530,16 @@ const LS='littledays-v1';
 let S={profile:null,ms:{},days:{}};
 try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);S={profile:o.profile||null,ms:o.ms||{},days:o.days||{}}}}catch(e){}
 const ui={view:'today',dseg:'check',mcat:'all',mview:null,stage:null,tcat:'all',tAge:true,ftype:'breast'};
-let DB=null,uid=null;const timers={},busy={};
 
 function saveLocal(){
   const ks=Object.keys(S.days).sort();while(ks.length>60)delete S.days[ks.shift()];
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
 }
-function docData(n){if(n==='profile')return {...S.profile};if(n==='milestones')return {ms:S.ms};return JSON.parse(JSON.stringify(S.days[n.slice(4)]||{}))}
-function persist(n){saveLocal();if(!DB)return;clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),700)}
-async function flush(n){
-  if(busy[n]){busy[n]=2;return}busy[n]=1;
-  try{await DB.collection('data/users/'+uid).doc(n).set(docData(n))}catch(e){}
-  const again=busy[n]===2;busy[n]=0;if(again)flush(n);
-}
+const persist=()=>saveLocal();
 
 function age(){
   const demo=!S.profile;
-  const p=S.profile||{name:'Your baby',birth:key(new Date(Date.now()-21*DAY)),feeding:'breast'};
+  const p=S.profile||{name:U('yourBaby'),birth:key(new Date(Date.now()-21*DAY)),feeding:'breast'};
   const b=parseD(p.birth)||todayD();
   const days=Math.max(0,ddiff(b,todayD()));
   let cd=days,early=0;const du=parseD(p.due);
@@ -493,78 +547,78 @@ function age(){
   return {p,demo,days,early,cdays:Math.max(0,cd),before:cd<0?-cd:0};
 }
 function fmtAge(d){
-  if(d<14)return d===1?'1 day':d+' days';
-  if(d<56){const w=Math.floor(d/7),r=d%7;return w+' weeks'+(r?', '+r+(r>1?' days':' day'):'')}
+  if(d<14)return U('day')(d);
+  if(d<56){const w=Math.floor(d/7),r=d%7;return U('week')(w)+(r?U('and')+U('day')(r):'')}
   const m=Math.floor(d/30.4375),w=Math.floor((d-m*30.4375)/7);
-  if(m<24)return m+(m>1?' months':' month')+(w?', '+w+(w>1?' weeks':' week'):'');
-  const y=Math.floor(m/12),mm=m%12;return y+' years'+(mm?', '+mm+' months':'');
+  if(m<24)return U('month')(m)+(w?U('and')+U('week')(w):'');
+  const y=Math.floor(m/12),mm=m%12;return U('year')(y)+(mm?U('and')+U('month')(mm):'');
 }
-function whenTxt(m){if(m===0)return 'From birth';if(m<1)return 'Around 2 weeks';if(m<1.5)return 'Around 1 month';return 'Around '+(m%1?m:m)+' months'}
-function inTxt(m,cm){const d=Math.round((m-cm)*30.4375);if(d<=0)return 'Any time now';if(d<14)return 'In about '+d+' days';if(d<60)return 'In about '+Math.round(d/7)+' weeks';return 'In about '+Math.round(d/30.4375)+' months'}
+function whenTxt(m){if(m===0)return U('fromBirth');if(m<1)return U('around2w');if(m<1.5)return U('around1m');return U('aroundM')(m)}
+function inTxt(m,cm){const d=Math.round((m-cm)*30.4375);if(d<=0)return U('anyNow');if(d<14)return U('inD')(d);if(d<60)return U('inW')(Math.round(d/7));return U('inM')(Math.round(d/30.4375))}
+const fmtDate=(d,o)=>d.toLocaleDateString(U('loc'),o);
 const dayS=k=>S.days[k]||(S.days[k]={feeds:[],wet:0,dirty:0,tummy:0,done:{}});
-const catChip=(c,small)=>`<span class="dot" style="background:${CATS[c][1]}"></span>${small?'':esc(CATS[c][0])}`;
-const tlNow=d=>TL.find(t=>d>=t[0]&&d<=t[1])||TL[TL.length-1];
+const catChip=(c,small)=>`<span class="dot" style="background:${CATS[c][1]}"></span>${small?'':esc(catName(c))}`;
+const tlIdx=d=>{const i=TL.findIndex(t=>d>=t[0]&&d<=t[1]);return i<0?TL.length-1:i};
 const stageOf=d=>STAGES.findIndex(s=>d>=s.f&&d<=s.t);
 
 /* ---------- HEADER + TODAY ---------- */
 function ring(days){
-  const r=84,C=2*Math.PI*r,yr=Math.floor(days/365),fr=(days%365)/365,ang=fr*2*Math.PI-Math.PI/2;
-  const seg=C/12;
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="Year ${yr+1} progress"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--card)" stroke-width="16" stroke-dasharray="${seg-4} 4" transform="rotate(-90 100 100)"/>
+  const r=84,C=2*Math.PI*r,yr=Math.floor(days/365),fr=(days%365)/365,ang=fr*2*Math.PI-Math.PI/2,seg=C/12;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(U('yearProg')(yr+1))}"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--card)" stroke-width="16" stroke-dasharray="${seg-4} 4" transform="rotate(-90 100 100)"/>
   <circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${Math.max(1,fr*C)} ${C}" transform="rotate(-90 100 100)"/>
   <circle cx="${100+r*Math.cos(ang)}" cy="${100+r*Math.sin(ang)}" r="11" fill="var(--card)" stroke="var(--acc)" stroke-width="4"/></svg>
-  <div class="c"><span>${yr?'Year '+(yr+1)+' · ':''}Day</span><b>${days+1}</b><span>${Math.round(fr*100)}% of year ${yr+1}</span></div>`;
+  <div class="c"><span>${yr?esc(U('yearDot')(yr+1)):''}${esc(U('dayW'))}</span><b>${days+1}</b><span>${esc(U('pctYear')(Math.round(fr*100),yr+1))}</span></div>`;
 }
 function renderHeader(a){
-  $('#hd-name').textContent=a.p.name||'Your baby';
-  $('#hd-age').textContent=fmtAge(a.days)+' old'+(a.early?' · corrected '+(a.before?'— before due date':fmtAge(a.cdays)):'');
+  $('#hd-name').textContent=a.p.name||U('yourBaby');
+  $('#hd-age').textContent=U('old')(fmtAge(a.days))+(a.early?U('corrected')+(a.before?U('beforeDue'):fmtAge(a.cdays)):'');
   $('#demo').hidden=!a.demo;
 }
-function wetT(d){return d<4?d+1:6}
-function feedT(d){return d<61?'Typical 8–12':d<181?'Typical 6–8':d<366?'Plus meals':''}
-function dirtyT(d,f){if(d<2)return 'Black, sticky';if(d<4)return 'Turning green';if(d<43)return f==='formula'?'Usually 1–4, tan':'Usually 3+, yellow';return 'Varies — some go days'}
-function ago(ts){const m=Math.round((Date.now()-ts)/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);return h+' h '+(m%60)+' min ago'}
+const wetT=d=>d<4?d+1:6;
+function feedT(d){const t=U('feedT');return d<61?t[0]:d<181?t[1]:d<366?t[2]:''}
+function dirtyT(d,f){const t=U('dirty');if(d<2)return t[0];if(d<4)return t[1];if(d<43)return f==='formula'?t[2]:t[3];return t[4]}
+function ago(ts){const m=Math.round((Date.now()-ts)/6e4);if(m<1)return U('justNow');if(m<60)return U('minAgo')(m);return U('hAgo')(Math.floor(m/60),m%60)}
 function renderLog(a){
   const k=key(todayD()),s=S.days[k]||{feeds:[],wet:0,dirty:0,tummy:0};
   const last=s.feeds.length?s.feeds[s.feeds.length-1]:null;
-  const tT=a.days<50?15:30;
-  const T=(id,lb,c,n,unit,sub,plus)=>`<div class="tile"><div class="lb">${catChip(c,1)}${lb}</div><div class="n">${n}${unit?' <small>'+unit+'</small>':''}</div><div class="s">${sub}</div><div class="row"><button class="minus" data-act="log" data-k="${id}" data-d="-1" aria-label="Undo ${lb}">−</button><button class="plus" data-act="log" data-k="${id}" data-d="1">${plus}</button></div></div>`;
+  const tT=a.days<50?15:30,tm=U('tum');
+  const T=(id,lb,c,n,unit,sub,plus)=>`<div class="tile"><div class="lb">${catChip(c,1)}${esc(lb)}</div><div class="n">${n}${unit?' <small>'+esc(unit)+'</small>':''}</div><div class="s">${sub}</div><div class="row"><button class="minus" data-act="log" data-k="${id}" data-d="-1" aria-label="${esc(U('undo')+' '+lb)}">−</button><button class="plus" data-act="log" data-k="${id}" data-d="1">${esc(plus)}</button></div></div>`;
   $('#log').innerHTML=
-    T('feeds','Feeds','feed',s.feeds.length,'',(last?'Last '+ago(last):'No feeds yet')+(feedT(a.days)?'<br>'+feedT(a.days):''),'+ Feed')+
-    T('wet','Wet','diaper',s.wet,a.days<366?'/ '+wetT(a.days)+'+':'',a.days<31?'Goal for day '+(a.days+1):'Pale, frequent pee is good','+ Wet')+
-    T('dirty','Poop','diaper',s.dirty,'',dirtyT(a.days,a.p.feeding),'+ Poop')+
-    (a.days<=270?T('tummy','Tummy time','play',s.tummy,'/ '+tT+' min',a.days<50?'Build up slowly':'Short, watched sessions','+ 5 min'):T('tummy','Floor play','play',s.tummy,'min','Rolling, crawling, cruising','+ 5 min'));
-  $('#log-date').textContent=todayD().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
+    T('feeds',U('feeds'),'feed',s.feeds.length,'',esc(last?U('last')(ago(last)):U('noFeeds'))+(feedT(a.days)?'<br>'+esc(feedT(a.days)):''),U('addFeed'))+
+    T('wet',U('wet'),'diaper',s.wet,a.days<366?'/ '+wetT(a.days)+'+':'',esc(a.days<31?U('goalDay')(a.days+1):U('palePee')),U('addWet'))+
+    T('dirty',U('poop'),'diaper',s.dirty,'',esc(dirtyT(a.days,a.p.feeding)),U('addPoop'))+
+    (a.days<=270?T('tummy',U('tummy'),'play',s.tummy,'/ '+tT+' min',esc(a.days<50?tm[0]:tm[1]),'+ 5 min'):T('tummy',U('floor'),'play',s.tummy,'min',esc(tm[2]),'+ 5 min'));
+  $('#log-date').textContent=fmtDate(todayD(),{weekday:'long',day:'numeric',month:'short'});
 }
 function renderToday(a){
   $('#ring').innerHTML=ring(a.days);
-  const t=tlNow(a.days),st=STAGES[Math.max(0,stageOf(a.cdays))];
-  $('#hero-txt').innerHTML=`<h1>${esc(a.p.name||'Your baby')} is ${esc(fmtAge(a.days))} old</h1><p><b>${esc(t[2])}:</b> ${esc(t[3])}</p><p class="small mute">Stage: ${esc(st.n)} · ${esc(st.r)}</p>`;
+  const ti=tlIdx(a.days),t=tTx(ti),si=Math.max(0,stageOf(a.cdays)),st=sTx(si);
+  $('#hero-txt').innerHTML=`<h1>${esc(U('isOld')(a.p.name||U('yourBaby'),fmtAge(a.days)))}</h1><p><b>${esc(t[0])}:</b> ${esc(t[1])}</p><p class="small mute">${esc(U('stage'))}${esc(st.n)} · ${esc(st.r)}</p>`;
   renderLog(a);
-  $('#focus').innerHTML=`<h3>${esc(t[2])} · ${esc(t[3])}</h3><ul>${t[4].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul>`;
+  $('#focus').innerHTML=`<h3>${esc(t[0])} · ${esc(t[1])}</h3><ul>${t[2].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul>`;
   const list=duties(a),k=key(todayD()),dn=(S.days[k]||{done:{}}).done||{},c=list.filter(d=>dn[d[0]]).length;
-  $('#dprog').innerHTML=`<b>${c} of ${list.length} done today</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${c===list.length?'All done — wonderful work, mama.':'Tick them off in the Duties tab.'}</span>`;
+  $('#dprog').innerHTML=`<b>${esc(U('doneToday')(c,list.length))}</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${esc(c===list.length?U('allDone'):U('tickHint'))}</span>`;
   const cm=a.cdays/30.4375;
   const nx=MSC.map(cat=>MS.find(m=>m[1]===cat&&!S.ms[m[0]]&&m[2]>cm)).filter(Boolean).sort((x,y)=>x[2]-y[2]).slice(0,3);
   const now=MS.filter(m=>m[2]<=cm&&m[2]>cm-2.5&&!S.ms[m[0]]).slice(-2);
-  $('#nextms').innerHTML=(now.length?'<div class="small mute" style="font-weight:800">Around now, baby may…</div>'+now.map(m=>`<div class="mrow">${catChip(m[1],1)}<div><b>${esc(m[3])}</b><div class="when">${esc(CATS[m[1]][0])} · ${whenTxt(m[2])}</div></div></div>`).join(''):'')+
-    '<div class="small mute" style="font-weight:800;margin-top:8px">Next up</div>'+nx.map(m=>`<div class="mrow">${catChip(m[1],1)}<div><b>${esc(m[3])}</b><div class="when">${esc(CATS[m[1]][0])} · ${inTxt(m[2],cm)}</div></div></div>`).join('');
+  const row=(m,w)=>`<div class="mrow">${catChip(m[1],1)}<div><b>${esc(mTx(m))}</b><div class="when">${esc(catName(m[1]))} · ${esc(w)}</div></div></div>`;
+  $('#nextms').innerHTML=(now.length?`<div class="small mute" style="font-weight:800">${esc(U('aroundNow'))}</div>`+now.map(m=>row(m,whenTxt(m[2]))).join(''):'')+
+    `<div class="small mute" style="font-weight:800;margin-top:8px">${esc(U('nextUp'))}</div>`+nx.map(m=>row(m,inTxt(m[2],cm))).join('');
   const f=st.facts[a.days%st.facts.length];
-  $('#tfact').innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Did you know?</b>${esc(f)}</div>`;
+  $('#tfact').innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>${esc(U('dyk'))}</b>${esc(f)}</div>`;
 }
 
 /* ---------- DUTIES ---------- */
 function duties(a){const f=a.p.feeding||'breast';return DUTIES.filter(d=>a.days>=d[2]&&a.days<=d[3]&&(!d[7]||d[7].includes(f)))}
-function tummyTxt(d){return d<50?'Start with 3–5 minutes, 2–3 times a day, while baby is awake and watched. Build up to 15–30 minutes in total by about 7 weeks.':'Aim for at least 30 minutes a day in short, supervised sessions while awake, until baby is on the move.'}
 function renderDuties(a){
   document.querySelectorAll('[data-act=dseg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ui.dseg));
   $('#d-check').hidden=ui.dseg!=='check';$('#d-time').hidden=ui.dseg!=='time';
   const list=duties(a),dn=(S.days[key(todayD())]||{done:{}}).done||{},c=list.filter(d=>dn[d[0]]).length;
   const groups=[...new Set(list.map(d=>d[1]))];
-  $('#d-check').innerHTML=`<div class="card"><b>${esc(fmtAge(a.days))} old — ${list.length} things for today</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${c} done · ticks reset each morning</span></div>`+
-    groups.map(g=>`<div class="grp"><h3>${catChip(g)}</h3>${list.filter(d=>d[1]===g).map(d=>`<button class="duty" data-act="duty" data-id="${d[0]}" aria-pressed="${!!dn[d[0]]}"><span class="ck"></span><span><span class="tt">${esc(d[4])}</span><span class="fq">${esc(d[5])}</span><span class="dd">${esc(d[6]==='TUMMY'?tummyTxt(a.days):d[6])}</span></span></button>`).join('')}</div>`).join('');
-  $('#d-time').innerHTML='<div class="tl">'+TL.map(t=>{const cls=a.days>t[1]?'past':a.days>=t[0]?'now':'';
-    return `<div class="tl-it ${cls}"><div class="tl-l">${esc(t[2])}</div><div class="tl-b"><div class="tl-in">${cls==='now'?'<span class="badge">You are here</span>':''}<h3>${esc(t[3])}</h3><ul>${t[4].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul><div class="tl-x"><b>Fun fact:</b> ${esc(t[5])}</div></div></div></div>`}).join('')+'</div>';
+  $('#d-check').innerHTML=`<div class="card"><b>${esc(U('thingsToday')(fmtAge(a.days),list.length))}</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${esc(U('doneReset')(c))}</span></div>`+
+    groups.map(g=>`<div class="grp"><h3>${catChip(g)}</h3>${list.filter(d=>d[1]===g).map(d=>{const x=dTx(d);return `<button class="duty" data-act="duty" data-id="${d[0]}" aria-pressed="${!!dn[d[0]]}"><span class="ck"></span><span><span class="tt">${esc(x[0])}</span><span class="fq">${esc(x[1])}</span><span class="dd">${esc(x[2]==='TUMMY'?(a.days<50?U('tummyA'):U('tummyB')):x[2])}</span></span></button>`}).join('')}</div>`).join('');
+  $('#d-time').innerHTML='<div class="tl">'+TL.map((t,i)=>{const x=tTx(i),cls=a.days>t[1]?'past':a.days>=t[0]?'now':'';
+    return `<div class="tl-it ${cls}"><div class="tl-l">${esc(x[0])}</div><div class="tl-b"><div class="tl-in">${cls==='now'?'<span class="badge">'+esc(U('here'))+'</span>':''}<h3>${esc(x[1])}</h3><ul>${x[2].map(j=>'<li>'+esc(j)+'</li>').join('')}</ul><div class="tl-x"><b>${esc(U('funFact'))}</b> ${esc(x[3])}</div></div></div></div>`}).join('')+'</div>';
 }
 
 /* ---------- MILESTONES ---------- */
@@ -573,53 +627,53 @@ function renderMs(a){
   $('#ms-slider').value=Math.min(730,vd);
   $('#ms-age').textContent=fmtAge(vd);
   $('#ms-rs').hidden=ui.mview==null;
-  $('#ms-corr').textContent=a.early?'Using corrected age — baby arrived '+Math.round(a.early/7)+' weeks early.':'Slide to peek at any age up to 2 years.';
+  $('#ms-corr').textContent=a.early?U('corrAge')(Math.round(a.early/7)):U('slideHint');
   $('#ms-next').innerHTML=MSC.map(c=>{const m=MS.find(x=>x[1]===c&&!S.ms[x[0]]&&x[2]>cm);if(!m)return '';
-    return `<div class="card"><div class="cat">${catChip(c)}</div><b>${esc(m[3])}</b><div class="w">${whenTxt(m[2])} · ${inTxt(m[2],cm)}</div></div>`}).join('')||'<div class="card">All caught up!</div>';
-  $('#ms-cats').innerHTML=`<button class="chip" data-act="mcat" data-c="all" aria-pressed="${ui.mcat==='all'}">Around now</button>`+MSC.map(c=>`<button class="chip" data-act="mcat" data-c="${c}" aria-pressed="${ui.mcat===c}">${catChip(c)}</button>`).join('');
+    return `<div class="card"><div class="cat">${catChip(c)}</div><b>${esc(mTx(m))}</b><div class="w">${esc(whenTxt(m[2]))} · ${esc(inTxt(m[2],cm))}</div></div>`}).join('')||`<div class="card">${esc(U('caught'))}</div>`;
+  $('#ms-cats').innerHTML=`<button class="chip" data-act="mcat" data-c="all" aria-pressed="${ui.mcat==='all'}">${esc(U('aroundChip'))}</button>`+MSC.map(c=>`<button class="chip" data-act="mcat" data-c="${c}" aria-pressed="${ui.mcat===c}">${catChip(c)}</button>`).join('');
   const cats=ui.mcat==='all'?MSC:[ui.mcat];
   $('#ms-path').innerHTML=cats.map(c=>{
     const all=MS.filter(m=>m[1]===c);let nextFound=false;
     const steps=all.map((m,i)=>{let st,lab;
-      if(S.ms[m[0]]){st='done';lab='Done '+new Date(S.ms[m[0]]).toLocaleDateString(undefined,{day:'numeric',month:'short'})}
-      else if(m[2]<=cm){st='now';lab=whenTxt(m[2])+' · tap when baby does it'}
+      if(S.ms[m[0]]){st='done';lab=U('doneOn')(fmtDate(parseD(S.ms[m[0]])||new Date(S.ms[m[0]]),{day:'numeric',month:'short'}))}
+      else if(m[2]<=cm){st='now';lab=whenTxt(m[2])+U('tapWhen')}
       else if(!nextFound){nextFound=true;st='next';lab=whenTxt(m[2])+' · '+inTxt(m[2],cm)}
       else{st='later';lab=whenTxt(m[2])}
       return {m,i,st,lab}});
     const shown=ui.mcat==='all'?steps.filter(s=>s.st==='next'||(s.m[2]>cm-2.5&&s.m[2]<=cm+2)):steps;
     if(!shown.length)return '';
-    return `<h3>${catChip(c)} <span class="small mute" style="font-family:Nunito,sans-serif">· level ${steps.filter(s=>s.st==='done').length} of ${all.length}</span></h3>`+shown.map(s=>`<button class="step ${s.st}" style="--c:${CATS[c][1]}" data-act="ms" data-id="${s.m[0]}" aria-pressed="${s.st==='done'}"><span class="lv">${s.st==='done'?'✓':s.i+1}</span><span class="tx"><b>${esc(s.m[3])}${s.st==='next'?'<span class="tag">Next</span>':''}</b><span>${esc(s.lab)}</span></span></button>`).join('');
+    return `<h3>${catChip(c)} <span class="small mute" style="font-family:Nunito,sans-serif">· ${esc(U('level')(steps.filter(s=>s.st==='done').length,all.length))}</span></h3>`+shown.map(s=>`<button class="step ${s.st}" style="--c:${CATS[c][1]}" data-act="ms" data-id="${s.m[0]}" aria-pressed="${s.st==='done'}"><span class="lv">${s.st==='done'?'✓':s.i+1}</span><span class="tx"><b>${esc(mTx(s.m))}${s.st==='next'?'<span class="tag">'+esc(U('nextTag'))+'</span>':''}</b><span>${esc(s.lab)}</span></span></button>`).join('');
   }).join('');
 }
 
 /* ---------- WORLD ---------- */
-const FACE=`<svg viewBox="0 0 240 200" role="img" aria-label="Illustration of a parent's face as baby sees it"><rect width="240" height="200" fill="#bfe3f5"/><circle cx="200" cy="40" r="22" fill="#ffd23f"/><circle cx="36" cy="160" r="24" fill="#e63946"/><path d="M176 200c6-30 26-46 52-50-4 26-22 44-52 50z" fill="#2a9d55"/><ellipse cx="120" cy="198" rx="70" ry="40" fill="#7b4fa0"/><path d="M62 104c0-46 26-74 58-74s58 28 58 74c0 10-4 20-8 26H70c-4-6-8-16-8-26z" fill="#3b2418"/><ellipse cx="120" cy="108" rx="44" ry="52" fill="#f2c6a3"/><ellipse cx="102" cy="102" rx="6" ry="8" fill="#22140f"/><ellipse cx="138" cy="102" rx="6" ry="8" fill="#22140f"/><path d="M94 88q8-6 16 0M130 88q8-6 16 0" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 132q16 14 32 0" stroke="#b5404a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="122" r="7" fill="#f4a3a3" opacity=".7"/><circle cx="148" cy="122" r="7" fill="#f4a3a3" opacity=".7"/></svg>`;
-const TUM=[['Day 1','Cherry',5,'5–7 ml',14],['Day 3','Walnut',22,'22–27 ml',24],['Day 7','Apricot',45,'45–60 ml',34],['1 month','Egg',80,'80–150 ml',46]];
+const FACE=`<svg viewBox="0 0 240 200" role="img" aria-label="Illustration"><rect width="240" height="200" fill="#bfe3f5"/><circle cx="200" cy="40" r="22" fill="#ffd23f"/><circle cx="36" cy="160" r="24" fill="#e63946"/><path d="M176 200c6-30 26-46 52-50-4 26-22 44-52 50z" fill="#2a9d55"/><ellipse cx="120" cy="198" rx="70" ry="40" fill="#7b4fa0"/><path d="M62 104c0-46 26-74 58-74s58 28 58 74c0 10-4 20-8 26H70c-4-6-8-16-8-26z" fill="#3b2418"/><ellipse cx="120" cy="108" rx="44" ry="52" fill="#f2c6a3"/><ellipse cx="102" cy="102" rx="6" ry="8" fill="#22140f"/><ellipse cx="138" cy="102" rx="6" ry="8" fill="#22140f"/><path d="M94 88q8-6 16 0M130 88q8-6 16 0" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 132q16 14 32 0" stroke="#b5404a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="122" r="7" fill="#f4a3a3" opacity=".7"/><circle cx="148" cy="122" r="7" fill="#f4a3a3" opacity=".7"/></svg>`;
+const TUM=[[5,'5–7 ml',14],[22,'22–27 ml',24],[45,'45–60 ml',34],[80,'80–150 ml',46]];
 function renderWorld(a){
-  const cur=Math.max(0,stageOf(a.cdays)),i=ui.stage==null?cur:ui.stage,s=STAGES[i];
-  $('#st-chips').innerHTML=STAGES.map((x,j)=>`<button class="chip" data-act="stage" data-i="${j}" aria-pressed="${j===i}">${esc(x.r)}${j===cur?' ·  now':''}</button>`).join('');
+  const cur=Math.max(0,stageOf(a.cdays)),i=ui.stage==null?cur:ui.stage,s=sTx(i),tl=U('tumL');
+  $('#st-chips').innerHTML=STAGES.map((x,j)=>`<button class="chip" data-act="stage" data-i="${j}" aria-pressed="${j===i}">${esc(sTx(j).r)}${j===cur?esc(U('nowChip')):''}</button>`).join('');
   const tIdx=a.days<2?0:a.days<6?1:a.days<21?2:3;
-  $('#world').innerHTML=`<div class="st-h"><h2>${esc(s.n)}</h2><span class="mute small">${esc(s.r)}${i===cur?' · where '+esc(a.p.name||'baby')+' is now':''}</span></div>
-  <div class="vis"><div id="vis">${FACE}</div><div class="cap"><b>How baby sees you</b><span class="small">${esc(s.see)}</span><div class="small mute" style="margin-top:6px">Illustration only — an impression of sharpness and colour at this stage.</div></div></div>
+  $('#world').innerHTML=`<div class="st-h"><h2>${esc(s.n)}</h2><span class="mute small">${esc(s.r)}${i===cur?esc(U('whereNow')(a.demo?U('baby2'):(a.p.name||U('baby2')))):''}</span></div>
+  <div class="vis"><div id="vis">${FACE}</div><div class="cap"><b>${esc(U('seesYou'))}</b><span class="small">${esc(s.see)}</span><div class="small mute" style="margin-top:6px">${esc(U('illus'))}</div></div></div>
   <div class="sense">
-   <div class="card"><h3>${catChip('senses',1)}Hearing</h3><span class="small">${esc(s.hear)}</span></div>
-   <div class="card"><h3>${catChip('social',1)}Feeling and knowing</h3><span class="small">${esc(s.feel)}</span></div>
-   <div class="card"><h3>${catChip('learn',1)}Superpower</h3><span class="small">${esc(s.facts[0])}</span></div>
+   <div class="card"><h3>${catChip('senses',1)}${esc(U('hearing'))}</h3><span class="small">${esc(s.hear)}</span></div>
+   <div class="card"><h3>${catChip('social',1)}${esc(U('feeling'))}</h3><span class="small">${esc(s.feel)}</span></div>
+   <div class="card"><h3>${catChip('learn',1)}${esc(U('superpower'))}</h3><span class="small">${esc(s.facts[0])}</span></div>
   </div>
-  ${i<=1?`<div class="card"><h3>Tummy size</h3><span class="small mute">How much fits per feed — tiny tummies mean frequent feeds.</span><div class="tum">${TUM.map((t,j)=>`<div class="${i===cur&&j===tIdx?'on':''}"><i style="width:${t[4]}px;height:${t[4]}px;background:${['#c81d3a','#9a6b45','#f4a259','#f3e3c3'][j]};border:1px solid var(--line)"></i>${t[0]}<br>${t[1]} · ${t[3]}</div>`).join('')}</div></div>`:''}
-  <div class="card"><h3>Did you know?</h3><ul class="list">${s.facts.slice(1).map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
-  <div class="card"><h3>${catChip('play',1)} Play ideas</h3><ul class="list">${s.play.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
-  <div class="card"><h3>${catChip('mom',1)} 4 tips for this stage</h3><ul class="list">${s.tips.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>`;
+  ${i<=1?`<div class="card"><h3>${esc(U('tumT'))}</h3><span class="small mute">${esc(U('tumD'))}</span><div class="tum">${TUM.map((t,j)=>`<div class="${i===cur&&j===tIdx?'on':''}"><i style="width:${t[2]}px;height:${t[2]}px;background:${['#c81d3a','#9a6b45','#f4a259','#f3e3c3'][j]};border:1px solid var(--line)"></i>${esc(tl[j][0])}<br>${esc(tl[j][1])} · ${t[1]}</div>`).join('')}</div></div>`:''}
+  <div class="card"><h3>${esc(U('dyk'))}</h3><ul class="list">${s.facts.slice(1).map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>${catChip('play',1)} ${esc(U('play'))}</h3><ul class="list">${s.play.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>${catChip('mom',1)} ${esc(U('tips4'))}</h3><ul class="list">${s.tips.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>`;
   const sv=$('#vis svg');if(sv)sv.style.filter=`blur(${s.blur}px) saturate(${s.sat}) contrast(${1+(1-s.sat)*.4})`;
 }
 
 /* ---------- TIPS ---------- */
 function renderTips(a){
   const cats=[...new Set(TIPS.map(t=>t[0]))];
-  $('#tp-cats').innerHTML=`<button class="chip" data-act="tcat" data-c="all" aria-pressed="${ui.tcat==='all'}">All</button>`+cats.map(c=>`<button class="chip" data-act="tcat" data-c="${c}" aria-pressed="${ui.tcat===c}">${catChip(c)}</button>`).join('');
+  $('#tp-cats').innerHTML=`<button class="chip" data-act="tcat" data-c="all" aria-pressed="${ui.tcat==='all'}">${esc(U('all'))}</button>`+cats.map(c=>`<button class="chip" data-act="tcat" data-c="${c}" aria-pressed="${ui.tcat===c}">${catChip(c)}</button>`).join('');
   $('#tp-age').checked=ui.tAge;
-  const l=TIPS.filter(t=>(ui.tcat==='all'||t[0]===ui.tcat)&&(!ui.tAge||(a.days>=t[1]&&a.days<=t[2])));
-  $('#tips').innerHTML=l.map(t=>`<div class="tip"><div class="cat">${catChip(t[0])}</div><h3>${esc(t[3])}</h3><p>${esc(t[4])}</p></div>`).join('')||'<p class="mute">No tips in this group for baby\'s age — untick the box to see all.</p>';
+  const l=TIPS.map((t,i)=>[t,i]).filter(([t])=>(ui.tcat==='all'||t[0]===ui.tcat)&&(!ui.tAge||(a.days>=t[1]&&a.days<=t[2])));
+  $('#tips').innerHTML=l.map(([t,i])=>{const x=pTx(i);return `<div class="tip"><div class="cat">${catChip(t[0])}</div><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`}).join('')||`<p class="mute">${esc(U('noTips'))}</p>`;
 }
 
 /* ---------- APP ---------- */
@@ -635,23 +689,27 @@ function show(v,push){
 function openSheet(){
   const p=S.profile||{};$('#pf-name').value=p.name||'';$('#pf-birth').value=p.birth||'';$('#pf-due').value=p.due||'';
   $('#pf-birth').max=key(todayD());ui.ftype=p.feeding||'breast';setF();$('#pf-err').textContent='';
-  
   $('#sheet').hidden=false;setTimeout(()=>$('#pf-name').focus(),50);
 }
 function setF(){document.querySelectorAll('[data-act=ftype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ui.ftype))}
+function setLang(l){
+  if(l==='fr'&&!FR)return;lang=l;try{localStorage.setItem('ld-lang',l)}catch(e){}
+  applyStatic();renderAll();setInstText();
+}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,a=age(),k=key(todayD());
   if(act==='tab'){show(b.dataset.v,1)}
+  else if(act==='lang'){setLang(b.dataset.l)}
   else if(act==='go-tl'){ui.dseg='time';renderDuties(a);show('duties',1);setTimeout(()=>{const n=document.querySelector('.tl-it.now');if(n)n.scrollIntoView({block:'center'})},30)}
   else if(act==='dseg'){ui.dseg=b.dataset.s;renderDuties(a);if(ui.dseg==='time'){const n=document.querySelector('.tl-it.now');if(n)n.scrollIntoView({block:'center'})}}
   else if(act==='log'){const s=dayS(k),d=+b.dataset.d,f=b.dataset.k;
     if(f==='feeds'){if(d>0)s.feeds.push(Date.now());else s.feeds.pop()}
     else if(f==='tummy')s.tummy=Math.max(0,s.tummy+d*5);
     else s[f]=Math.max(0,s[f]+d);
-    renderLog(a);persist('day-'+k)}
-  else if(act==='duty'){const s=dayS(k);s.done=s.done||{};if(s.done[b.dataset.id])delete s.done[b.dataset.id];else s.done[b.dataset.id]=1;renderDuties(a);renderToday(a);persist('day-'+k)}
-  else if(act==='ms'){const id=b.dataset.id;if(S.ms[id])delete S.ms[id];else S.ms[id]=key(todayD());renderMs(a);renderToday(a);persist('milestones')}
+    renderLog(a);persist()}
+  else if(act==='duty'){const s=dayS(k);s.done=s.done||{};if(s.done[b.dataset.id])delete s.done[b.dataset.id];else s.done[b.dataset.id]=1;renderDuties(a);renderToday(a);persist()}
+  else if(act==='ms'){const id=b.dataset.id;if(S.ms[id])delete S.ms[id];else S.ms[id]=key(todayD());renderMs(a);renderToday(a);persist()}
   else if(act==='mcat'){ui.mcat=b.dataset.c;renderMs(a)}
   else if(act==='ms-reset'){ui.mview=null;renderMs(a)}
   else if(act==='stage'){ui.stage=+b.dataset.i;renderWorld(a)}
@@ -665,11 +723,11 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#ios').hidden=true}});
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();const birth=$('#pf-birth').value,due=$('#pf-due').value,bd=parseD(birth);
-  if(!bd){$('#pf-err').textContent='Please add the date of birth.';return}
-  if(bd>todayD()){$('#pf-err').textContent='Date of birth can\'t be in the future.';return}
-  if(due&&!parseD(due)){$('#pf-err').textContent='Please check the due date.';return}
-  S.profile={name:$('#pf-name').value.trim().slice(0,40)||'Baby',birth,due:due||'',feeding:ui.ftype};
-  $('#sheet').hidden=true;ui.mview=null;ui.stage=null;renderAll();persist('profile');
+  if(!bd){$('#pf-err').textContent=U('errBirth');return}
+  if(bd>todayD()){$('#pf-err').textContent=U('errFuture');return}
+  if(due&&!parseD(due)){$('#pf-err').textContent=U('errDue');return}
+  S.profile={name:$('#pf-name').value.trim().slice(0,40)||U('baby'),birth,due:due||'',feeding:ui.ftype};
+  $('#sheet').hidden=true;ui.mview=null;ui.stage=null;renderAll();persist();
 });
 $('#ms-slider').addEventListener('input',e=>{ui.mview=+e.target.value;renderMs(age())});
 $('#tp-age').addEventListener('change',e=>{ui.tAge=e.target.checked;renderTips(age())});
@@ -677,7 +735,7 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let lastDay=key(todayD());
 setInterval(()=>{const k=key(todayD());if(k!==lastDay){lastDay=k;renderAll()}else renderLog(age())},60000);
 
-renderAll();show(location.hash.slice(1)||'today');
+applyStatic();renderAll();show(location.hash.slice(1)||'today');
 if(!S.profile)setTimeout(openSheet,400);
 
 /* ---------- INSTALL ---------- */
@@ -685,9 +743,12 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let deferred=null;
 const later=()=>{try{return +localStorage.getItem('ld-inst-later')>Date.now()}catch(e){return false}};
+function setInstText(){
+  if(deferred||!isIOS){$('#inst-sub').textContent=U('instSub');$('#inst-go').textContent=U('install')}
+  else{$('#inst-sub').textContent=U('instSubIOS');$('#inst-go').textContent=U('showMe')}
+}
 function showInst(){if(standalone()||later())return;
-  if(deferred){$('#inst-sub').textContent='Add it to your home screen — works offline.';$('#inst').hidden=false}
-  else if(isIOS){$('#inst-sub').textContent='Add it to your home screen in 3 taps.';$('#inst-go').textContent='Show me';$('#inst').hidden=false}}
+  if(deferred||isIOS){setInstText();$('#inst').hidden=false}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInst()});
 window.addEventListener('appinstalled',()=>{$('#inst').hidden=true;deferred=null});
 $('#inst-go').addEventListener('click',async()=>{
@@ -698,8 +759,6 @@ $('#ios').addEventListener('click',e=>{if(e.target.id==='ios')$('#ios').hidden=t
 showInst();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
-
-
 }
 </script>
 </body>

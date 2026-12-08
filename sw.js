@@ -1,8 +1,9 @@
 // Little Days service worker: makes the app open instantly and work offline.
-const VERSION = 'little-days-v1';
+const VERSION = 'little-days-v2';
 const SHELL = [
   './',
   './index.html',
+  './fr.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
