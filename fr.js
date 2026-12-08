@@ -165,6 +165,7 @@ nToday:"Aujourd'hui",nDuties:"Tâches",nMs:"Étapes",nWorld:"Son monde",nTips:"C
 pfT:"Votre bébé",pfName:"Prénom de bébé",pfNamePh:"ex. Layla",pfBirth:"Date de naissance",pfDue:"Date prévue du terme (facultatif)",pfDueHelp:"À remplir si bébé est né 2 semaines ou plus en avance — les étapes utiliseront l'âge corrigé.",pfFeed:"Alimentation",fBreast:"Sein",fFormula:"Lait infantile",fMixed:"Mixte",cancel:"Annuler",save:"Enregistrer",pfNote:"Tout reste privé sur cet appareil — rien n'est envoyé nulle part.",
 iosT:"Ajouter Little Days à votre iPhone",
 iosSteps:"<li>Ouvrez cette page dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> en bas (ou en haut) de l'écran.</li><li>Faites défiler et touchez <b>Sur l'écran d'accueil</b>.</li><li>Touchez <b>Ajouter</b>. Little Days apparaîtra sur votre écran d'accueil comme une autre app.</li>",
-gotIt:"Compris"
+gotIt:"Compris",
+wT:"Bienvenue dans Little Days",wP:"Indiquez la date de naissance de bébé et nous vous montrerons l'essentiel pour chaque jour.",wL:"Date de naissance de bébé",wGo:"Commencer",wNote:"Enregistré sur ce téléphone : on ne vous le redemandera pas. Vous pourrez ajouter un prénom et d'autres détails plus tard."
 }
 };
