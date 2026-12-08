@@ -1,9 +1,10 @@
 // Little Days service worker: makes the app open instantly and work offline.
-const VERSION = 'little-days-v3';
+const VERSION = 'little-days-v4';
 const SHELL = [
   './',
   './index.html',
   './fr.js',
+  './config.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -30,15 +31,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   // The page itself: try the network first so updates arrive, fall back to the saved copy offline.
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || (url.origin === self.location.origin && url.pathname.endsWith('/config.js'))) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put('./index.html', copy));
+          caches.open(VERSION).then((c) => c.put(req.mode === 'navigate' ? './index.html' : req, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req.mode === 'navigate' ? './index.html' : req))
     );
     return;
   }

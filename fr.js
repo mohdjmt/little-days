@@ -146,6 +146,13 @@ play:"Idées de jeux",tips4:"4 conseils pour cette étape",all:"Tous",noTips:"Au
 errBirth:"Veuillez indiquer la date de naissance.",errFuture:"La date de naissance ne peut pas être dans le futur.",errDue:"Veuillez vérifier la date du terme.",
 baby:"Bébé",yourBaby:"Votre bébé",baby2:"bébé",
 yearProg:n=>"Progression de l'année "+n,yearDot:n=>"Année "+n+" · ",dayW:"Jour",pctYear:(p,n)=>p+" % de l'année "+n,
+syncOk:"Enregistré sur votre compte",pfNoteAcct:"Enregistré en privé sur votre compte : vous le retrouvez sur tout téléphone où vous vous connectez.",syncBusy:"Enregistrement…",syncOff:"Hors ligne — enregistrement dès le retour de la connexion",
+lBad:"Nous ne trouvons pas ce nom d'utilisateur.",lNet:"Connexion impossible pour le moment. Vérifiez votre internet et réessayez.",
+typing:"Coach écrit…",savedN:n=>n===1?"1 élément ajouté au dossier":n+" éléments ajoutés au dossier",
+sugs:["Comment se passent les repas et les couches ?","Ce sommeil est-il normal pour son âge ?","À quoi dois-je faire attention cette semaine ?","Je suis épuisée — des conseils pour moi ?"],
+recT:"Dossier de bébé",recP:"Tout ce que Coach a enregistré depuis vos conversations : poids, températures, visites, premières fois et plus.",recEmpty:"Rien pour l'instant. Dites à Coach par exemple « Elle pesait 4,3 kg à la clinique aujourd'hui » et ce sera enregistré ici.",
+remove:"Supprimer",removeQ:"Supprimer ?",coachErr:"Désolé, je n'ai pas pu répondre. Vérifiez votre connexion et réessayez.",
+recTypes:{weight:"Poids",length:"Taille",head:"Tour de tête",temperature:"Température",symptom:"Symptôme",medicine:"Médicament",vaccine:"Vaccin",doctor_visit:"Visite médicale",sleep:"Sommeil",feeding:"Alimentation",milestone:"Étape",note:"Note"},
 instSub:"Ajoutez-la à votre écran d'accueil — fonctionne hors ligne.",instSubIOS:"Ajoutez-la à l'écran d'accueil en 3 gestes.",install:"Installer",showMe:"Montrez-moi",loc:"fr-FR"
 },
 
@@ -166,6 +173,9 @@ pfT:"Votre bébé",pfName:"Prénom de bébé",pfNamePh:"ex. Layla",pfBirth:"Date
 iosT:"Ajouter Little Days à votre iPhone",
 iosSteps:"<li>Ouvrez cette page dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> en bas (ou en haut) de l'écran.</li><li>Faites défiler et touchez <b>Sur l'écran d'accueil</b>.</li><li>Touchez <b>Ajouter</b>. Little Days apparaîtra sur votre écran d'accueil comme une autre app.</li>",
 gotIt:"Compris",
+segChat:"Discussion",segRec:"Dossier de bébé",coachT:"Votre coach bébé",coachP:"Posez toutes vos questions : alimentation, sommeil, croissance ou comment vous allez. Donnez-moi poids, températures ou premières fois et je les ajouterai au dossier.",cPh:"Demandez à Coach…",send:"Envoyer",disc:"Conseils généraux, pas un avis médical. Urgence aux Émirats : 998.",
+lP:"Cette application est privée. Entrez le nom d'utilisateur qu'on vous a donné.",lL:"Nom d'utilisateur",lGo:"Continuer",lNote:"Pas de nom d'utilisateur ? Demandez à la personne qui vous a partagé l'application.",
+signedAs:"Connecté en tant que",signOut:"Se déconnecter",nCoach:"Coach",
 wT:"Bienvenue dans Little Days",wP:"Indiquez la date de naissance de bébé et nous vous montrerons l'essentiel pour chaque jour.",wL:"Date de naissance de bébé",wGo:"Commencer",wNote:"Enregistré sur ce téléphone : on ne vous le redemandera pas. Vous pourrez ajouter un prénom et d'autres détails plus tard."
 }
 };

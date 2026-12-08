@@ -12,6 +12,9 @@ A newborn companion web app for mums. You can install it on your phone, and it w
 
 Everything is saved privately on the phone. Nothing is sent anywhere.
 
+## Accounts and Coach (optional)
+With the private server switched on, the app asks for a username (no password). It adds **Coach**, an AI baby-care assistant that answers questions and keeps a record of weights, temperatures, visits and firsts. Each account is saved as `users/<username>.json` in a private data repository. Setup steps: [SETUP.md](SETUP.md). Server code: [`server/worker.js`](server/worker.js).
+
 ## Installing
 - **Android (Chrome):** tap **Install** in the bar at the top of the app.
 - **iPhone (Safari):** tap Share, then **Add to Home Screen**, then **Add**.
