@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Days</title>
+<meta name="description" content="Little Days: daily duties, a day-by-day timeline, milestones, fun facts and tips for your newborn — based on your baby's age.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd6c0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3b2442" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Little Days">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, reassuring — a calm friend at 3 a.m.
+   IDEA: a baby memory book whose pages turn by themselves each day
+   PICTURE: the first-year ring with baby's day number at its heart
+   COLOUR+TYPE: apricot field, plum ink, coral accent; Fredoka titles, Nunito text
+   LAYOUT: phone app shell, apricot band on top, 5-tab bar at the bottom, 720px column */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1b1220);--band:light-dark(#ffd6c0,#3b2442);--soft:light-dark(#fff0e8,#2c1d33);--card:light-dark(#fff,#26192c);--ink:light-dark(#33203a,#f7eaf0);--mute:light-dark(#735f77,#c3afc8);--line:light-dark(#f0dfd5,#3d2b44);--acc:light-dark(#e8493d,#ff8a7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:22px}h3{font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+.mute{color:var(--mute)}.small{font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.top .who{flex:1}
+.top .app{font-family:Fredoka,sans-serif;font-size:14px;color:var(--mute)}
+.top .nm{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;line-height:1.15}
+.top .ag{font-size:14px;font-weight:700}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
+.demo{background:var(--acc);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+.demo button{background:#fff;color:#33203a;border:0;border-radius:999px;padding:3px 12px;margin-left:6px;font-weight:800;font-size:13px;min-height:28px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="who">
+      <div class="app">Little Days</div>
+      <div class="nm" id="hd-name">Your baby</div>
+      <div class="ag" id="hd-age"></div>
+    </div>
+    <button class="icon-btn" data-act="edit" aria-label="Edit baby details">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    </button>
+  </div>
+</header>
+<style>
+.inst{background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:12px;padding:12px 16px}
+.inst img{width:40px;height:40px;border-radius:10px;flex:none}
+.inst .t{flex:1;font-size:14px;line-height:1.35}
+.inst .t b{display:block;font-family:Fredoka,sans-serif;font-size:16px;font-weight:600}
+.inst .go{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.inst .x{background:none;border:0;color:inherit;opacity:.7;width:36px;height:44px;font-size:20px}
+.ios{font-size:15px}.ios ol{padding-left:22px}.ios li{margin:8px 0}
+.ios svg{vertical-align:-4px}
+</style>
+<div class="inst" id="inst" hidden>
+  <img src="icons/icon-192.png" alt="">
+  <div class="t"><b>Install Little Days</b><span id="inst-sub">Add it to your home screen — works offline.</span></div>
+  <button class="go" id="inst-go">Install</button>
+  <button class="x" id="inst-x" aria-label="Not now">×</button>
+</div>
+<div class="demo" id="demo" hidden>Showing a 3-week-old example. <button data-act="edit">Add your baby</button></div>
+
+<!-- TODAY -->
+<style>
+.hero{background:var(--band);padding:4px 0 26px;border-radius:0 0 32px 32px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center}
+.ring{position:relative;aspect-ratio:1}
+.ring svg{width:100%;height:100%;display:block}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-family:Fredoka,sans-serif;font-size:clamp(34px,10vw,48px);line-height:1;font-weight:600}
+.ring .c span{font-size:13px;font-weight:700;color:var(--mute)}
+.hero h1{font-size:clamp(24px,6vw,34px);margin-bottom:6px}
+.hero p{margin:0 0 4px}
+.log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:600px){.log{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.tile .lb{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+.tile .n{font-family:Fredoka,sans-serif;font-size:32px;font-weight:600;line-height:1}
+.tile .n small{font-size:15px;color:var(--mute)}
+.tile .s{font-size:13px;color:var(--mute);min-height:2.6em;line-height:1.3}
+.tile .row{display:flex;gap:6px;margin-top:4px}
+.tile .row button{min-height:44px;border-radius:12px;border:0;font-weight:800}
+.tile .plus{flex:1;background:var(--soft);font-size:15px}
+.tile .minus{width:44px;background:transparent;border:1px solid var(--line)!important;color:var(--mute)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 4px}
+.link{background:none;border:0;color:var(--acc);font-weight:800;padding:8px 0;min-height:44px}
+.focus li{margin:6px 0}
+.focus ul,.tl ul{padding-left:20px;margin:8px 0}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.mrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.mrow .dot{margin-top:7px}
+.mrow .when{font-size:13px;color:var(--mute);font-weight:700}
+.fact{background:var(--soft);border-radius:20px;padding:16px;margin:14px 0;display:flex;gap:12px}
+.fact b{font-family:Fredoka,sans-serif;font-size:13px;font-weight:600;display:block;color:var(--acc)}
+</style>
+<main>
+<section class="view" id="v-today">
+  <div class="hero"><div class="wrap">
+    <div class="ring" id="ring"></div>
+    <div id="hero-txt"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sec-h"><h2>Today's log</h2><span class="small mute" id="log-date"></span></div>
+    <div class="log" id="log"></div>
+    <div class="sec-h"><h2>Today's focus</h2><button class="link" data-act="go-tl">Full timeline</button></div>
+    <div class="card focus" id="focus"></div>
+    <div class="sec-h"><h2>Duties</h2><button class="link" data-act="tab" data-v="duties">Open checklist</button></div>
+    <div class="card" id="dprog"></div>
+    <div class="sec-h"><h2>Coming up next</h2><button class="link" data-act="tab" data-v="milestones">All milestones</button></div>
+    <div class="card" id="nextms"></div>
+    <div class="fact" id="tfact"></div>
+  </div>
+</section>
+
+<!-- DUTIES -->
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin:16px 0 4px}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+.grp h3{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-size:17px}
+.duty{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.ck{width:26px;height:26px;border-radius:8px;border:2px solid var(--mute);flex:none;display:grid;place-items:center;margin-top:1px}
+.duty[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc)}
+.duty[aria-pressed=true] .ck::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.duty[aria-pressed=true] .tt{text-decoration:line-through;text-decoration-color:var(--acc)}
+.duty .tt{font-weight:800;display:block}
+.duty .fq{display:inline-block;font-size:12px;font-weight:800;background:var(--soft);border-radius:99px;padding:1px 9px;margin:3px 0}
+.duty .dd{font-size:14px;color:var(--mute);display:block}
+.tl{position:relative;margin-top:12px}
+.tl-it{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;position:relative;padding-bottom:18px}
+.tl-it::before{content:"";position:absolute;left:84px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl-it:last-child::before{display:none}
+.tl-l{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;text-align:right;line-height:1.2;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-b{padding-left:24px;position:relative}
+.tl-b::before{content:"";position:absolute;left:-1px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--mute)}
+.tl-it.past{opacity:.55}
+.tl-it.now .tl-b::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
+.tl-it.now .tl-in{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:12px 14px}
+.tl-b h3{font-size:17px}
+.tl-b ul{font-size:15px}
+.tl-x{font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px}
+.badge{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+@media(max-width:420px){.tl-it{grid-template-columns:62px minmax(0,1fr)}.tl-it::before{left:68px}.tl-l{font-size:14px}}
+</style>
+<section class="view" id="v-duties" hidden><div class="wrap">
+  <div class="seg" role="group" aria-label="Duties view">
+    <button data-act="dseg" data-s="check">Today's checklist</button>
+    <button data-act="dseg" data-s="time">Timeline</button>
+  </div>
+  <div id="d-check"></div>
+  <div id="d-time" hidden></div>
+</div></section>
+
+<!-- MILESTONES -->
+<style>
+.agebox{background:var(--band);border-radius:20px;padding:14px 16px;margin:16px 0 6px}
+.agebox .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.agebox input{width:100%;accent-color:var(--acc);height:36px}
+.agebox .rs{background:var(--card);border:0;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;min-height:36px}
+.nx{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;scrollbar-width:thin}
+.nx .card{flex:0 0 min(240px,72%);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:6px}
+.nx .cat{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+.nx .w{font-size:13px;color:var(--mute);font-weight:700;margin-top:auto}
+.path h3{display:flex;align-items:center;gap:8px;margin:20px 0 4px;font-size:17px}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 0;min-height:52px;position:relative}
+.step .lv{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:14px;border:2px solid var(--line);background:var(--card);position:relative;z-index:1}
+.step::before{content:"";position:absolute;left:16px;top:-10px;height:20px;width:2px;background:var(--line)}
+.step:first-of-type::before{display:none}
+.step .tx{flex:1}
+.step .tx b{display:block;font-weight:700;line-height:1.3}
+.step .tx span{font-size:13px;color:var(--mute);font-weight:700}
+.step.done .lv{background:var(--c);border-color:var(--c);color:#fff}
+.step.next .lv{border-color:var(--c);border-width:3px}
+.step.next .tx span{color:var(--ink)}
+.step.later{opacity:.6}
+.tag{font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--soft);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:16px;padding:12px 14px;margin:20px 0}
+</style>
+<section class="view" id="v-milestones" hidden><div class="wrap">
+  <div class="agebox">
+    <div class="t"><span>Showing age: <span id="ms-age"></span></span><button class="rs" data-act="ms-reset" id="ms-rs" hidden>Back to baby</button></div>
+    <input type="range" id="ms-slider" min="0" max="730" step="7" aria-label="Choose an age to explore milestones">
+    <div class="small mute" id="ms-corr"></div>
+  </div>
+  <div class="sec-h"><h2>Next up in each area</h2></div>
+  <div class="nx" id="ms-next"></div>
+  <div class="chips" id="ms-cats"></div>
+  <div class="path" id="ms-path"></div>
+  <p class="note">Each milestone shows the age by which most babies (about 3 in 4) do it, based on CDC and AAP checklists. Tap one to tick it off. Every baby grows at their own pace. If baby was born early, the app uses corrected age. If you're worried, or baby stops doing something they could do, talk to your pediatrician — early support makes a real difference.</p>
+</div></section>
+
+<!-- BABY'S WORLD -->
+<style>
+.st-h{margin:16px 0 2px}
+.vis{background:var(--band);border-radius:24px;padding:14px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.vis svg{width:100%;height:auto;border-radius:16px;display:block;transition:filter .6s}
+.vis .cap b{font-family:Fredoka,sans-serif;font-size:20px;display:block;line-height:1.15;margin-bottom:6px}
+@media(max-width:520px){.vis{grid-template-columns:1fr}}
+.sense{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.sense{grid-template-columns:1fr}}
+.sense .card{margin:0}
+.sense h3{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tum{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tum div{text-align:center;font-size:13px;font-weight:700}
+.tum i{display:block;margin:0 auto 6px;border-radius:50%}
+.tum .on{color:var(--acc)}
+.list{margin:6px 0;padding:0;list-style:none}
+.list li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.list li:first-child{border-top:0}
+.list li::before{content:attr(data-n);position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--soft);font:600 12px/22px Fredoka,sans-serif;text-align:center}
+</style>
+<section class="view" id="v-world" hidden><div class="wrap">
+  <div class="chips" id="st-chips" style="margin-top:14px"></div>
+  <div id="world"></div>
+</div></section>
+
+<!-- TIPS -->
+<style>
+.alert{background:light-dark(#fff1f0,#3a1d22);border:2px solid #e5484d;border-radius:20px;padding:16px;margin:16px 0}
+.alert h2{color:light-dark(#c62f35,#ff8b8f);font-size:20px}
+.alert ul{margin:10px 0;padding-left:20px}
+.alert li{margin:4px 0}
+.alert .em{font-weight:800}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}
+.tip .cat{font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.tip h3{margin:4px 0}
+.tip p{margin:0;font-size:15px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+</style>
+<section class="view" id="v-tips" hidden><div class="wrap">
+  <div class="alert">
+    <h2>Call your doctor now or go to the ER if baby has…</h2>
+    <ul>
+      <li>A temperature of 38.0°C or higher and is under 3 months old</li>
+      <li>Fast, hard or noisy breathing, pauses in breathing, or blue or grey lips</li>
+      <li>Floppiness, is very hard to wake, or a weak or high-pitched cry that won't stop</li>
+      <li>Far fewer wet diapers, a dry mouth or a sunken soft spot</li>
+      <li>Yellow skin spreading to the belly or legs, or yellow eyes</li>
+      <li>Green or forceful repeated vomiting, or blood in their poop</li>
+      <li>Redness spreading, pus or a bad smell around the cord</li>
+      <li>A seizure, or anything that makes you feel something is very wrong</li>
+    </ul>
+    <div class="em">Emergency in the UAE: call 998 for an ambulance.</div>
+  </div>
+  <div class="chips" id="tp-cats"></div>
+  <label class="tog"><input type="checkbox" id="tp-age" checked> Only tips for baby's age</label>
+  <div id="tips"></div>
+  <p class="note">General guidance from AAP, WHO and CDC advice — not a substitute for your pediatrician, who knows your baby.</p>
+</div></section>
+</main>
+
+<!-- NAV + PROFILE SHEET -->
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:800;color:var(--mute)}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=page]{color:var(--acc)}
+.sheet{position:fixed;inset:0;background:#0007;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sheet[hidden]{display:none}
+.sheet .box{flex:none;background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.f{display:block;margin:14px 0}
+.f span{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.f input{width:100%;font:inherit;font-size:16px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.f small{color:var(--mute);font-size:13px}
+.err{color:#e5484d;font-weight:700;font-size:14px;min-height:1.2em}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+</style>
+<nav aria-label="Sections"><div class="in">
+  <button data-act="tab" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
+  <button data-act="tab" data-v="duties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Duties</button>
+  <button data-act="tab" data-v="milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M18 2v3h3"/></svg>Milestones</button>
+  <button data-act="tab" data-v="world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Baby's world</button>
+  <button data-act="tab" data-v="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>Tips</button>
+</div></nav>
+
+<div class="sheet" id="sheet" hidden>
+  <form class="box" id="pf" role="dialog" aria-modal="true" aria-labelledby="pf-t">
+    <h2 id="pf-t">About your baby</h2>
+    <label class="f"><span>Baby's name</span><input id="pf-name" autocomplete="off" maxlength="40" placeholder="e.g. Layla"></label>
+    <label class="f"><span>Date of birth</span><input id="pf-birth" type="date" required></label>
+    <label class="f"><span>Due date (optional)</span><input id="pf-due" type="date"><small>Add this if baby arrived 2+ weeks early — milestones will use corrected age.</small></label>
+    <div class="f"><span>Feeding</span><div class="seg" style="grid-template-columns:repeat(3,1fr);margin:0" role="group" aria-label="Feeding">
+      <button type="button" data-act="ftype" data-f="breast">Breast</button>
+      <button type="button" data-act="ftype" data-f="formula">Formula</button>
+      <button type="button" data-act="ftype" data-f="mixed">Mixed</button>
+    </div></div>
+    <div class="err" id="pf-err"></div>
+    <div class="acts"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" type="submit">Save</button></div>
+    <p class="small mute" id="pf-note">Everything stays private on this device — nothing is sent anywhere.</p>
+  </form>
+</div>
+
+<div class="sheet" id="ios" hidden>
+  <div class="box ios" role="dialog" aria-modal="true" aria-labelledby="ios-t">
+    <h2 id="ios-t">Add Little Days to your iPhone</h2>
+    <ol>
+      <li>Make sure this page is open in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> at the bottom (or top) of the screen.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. Little Days will appear on your home screen like any other app.</li>
+    </ol>
+    <div class="acts"><button type="button" class="btn" data-act="ios-close">Got it</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- CONTENT ---------- */
+const CATS={move:['Movement','#f0704f'],talk:['Language','#8b6cf6'],social:['Social','#e0559a'],learn:['Learning','#d99a0b'],feed:['Feeding','#14a090'],sleep:['Sleep','#4f6bd8'],senses:['Senses','#2aa3dc'],diaper:['Diapers','#a77d55'],care:['Care & bath','#bd62c9'],health:['Health','#e5484d'],play:['Play & bonding','#ee8420'],soothe:['Soothing','#cf6595'],mom:['For you, mama','#9a6a8c']};
+
+const DUTIES=[
+['feed-nb','feed',0,60,'Feed on demand, 8–12 times in 24 h','All day','Watch for early hunger cues: rooting, hands to mouth, lip-smacking. Crying is a late cue. Ask your pediatrician how long baby can go between feeds; in the first weeks it is usually no more than 3–4 hours.'],
+['feed-2m','feed',61,180,'Feed on demand, about 6–8 times a day','All day','Feeds get quicker and more efficient. Growth spurts can bring extra-hungry days.'],
+['feed-6m','feed',181,365,'Milk feeds + solid meals','Daily','Breast milk or formula stays the main drink until 12 months. Build from 1 to 2–3 small meals, with iron-rich foods and new textures.'],
+['feed-1y','feed',366,800,'3 meals + 2 snacks','Daily','Family foods cut small and soft. Whole cow\'s milk can be offered from 12 months — ask your doctor how much.'],
+['burp','feed',0,180,'Burp during and after feeds','Each feed','Over the shoulder or sitting up with chin supported. Pause halfway through a bottle or when switching sides.'],
+['vitd','feed',0,365,'Vitamin D drops','Once a day','Breastfed and mixed-fed babies usually need daily vitamin D drops (often 400 IU). Confirm the product and dose with your pediatrician.',['breast','mixed']],
+['bottles','feed',0,365,'Clean and sterilise bottles','After feeds','Wash bottles, teats and pump parts in hot soapy water after each use and sterilise as advised. Make each formula bottle fresh, exactly as the tin says.',['formula','mixed']],
+['water','feed',181,365,'Sips of water with meals','With meals','Small sips from an open or free-flow cup. No water before 6 months — milk covers everything.'],
+['dia','diaper',0,30,'Count wet and dirty diapers','All day','Use the Today log. Wet diapers: 1+ on day 1, 2+ on day 2, 3+ on day 3, 4+ on day 4, then 6+ a day. Poop goes black and sticky → green → mustard-yellow (breastfed) or tan (formula).'],
+['dia2','diaper',0,800,'Change often and check for rash','Every 2–3 h','After every poop and every 2–3 hours while awake. Wipe front to back, let skin air-dry, and use a barrier cream if it looks red.'],
+['cord','care',0,21,'Umbilical cord care','Daily','Keep it clean and dry, with the diaper folded below it. It usually falls off within 1–3 weeks. Call your doctor for spreading redness, pus or a bad smell.'],
+['sponge','care',0,21,'Sponge bath','2–3× a week','Until the cord falls off and heals, use a warm damp cloth. Wipe the face, neck folds and diaper area daily.'],
+['bath','care',22,800,'Bath time','2–3× a week','Water about 37–38°C — test it with your elbow. Never leave baby in water, not even for a second.'],
+['nails','care',0,800,'Check and file nails','1–2× a week','Baby nails grow fast and scratch. File or trim while baby is sleepy or asleep.'],
+['teeth','care',150,800,'Gums and teeth','Twice a day','Wipe gums with a clean damp cloth. From the first tooth, brush with a rice-grain smear of fluoride toothpaste.'],
+['safe','sleep',0,365,'Safe sleep, every sleep','Every sleep','On the back, on a firm flat mattress, in baby\'s own crib or bassinet in your room. Nothing else in it — no pillows, bumpers, toys or loose blankets.'],
+['daynight','sleep',0,60,'Teach day from night','Daily','Daytime: light, normal noise, play after feeds. Night: dim lights, quiet voice, feed and straight back down.'],
+['swaddle','sleep',45,120,'Watch for rolling','Daily','Stop swaddling as soon as baby shows signs of trying to roll; switch to an arms-free sleep sack.'],
+['routine','sleep',60,800,'Bedtime routine','Evening','Same simple steps each night: wash, feed, book or song, into bed drowsy but awake.'],
+['fever','health',0,90,'Know the fever rule','Keep in mind','Under 3 months, 38.0°C or higher is an emergency: call your doctor or go to the ER straight away. Don\'t give medicine unless a doctor tells you to.'],
+['jaundice','health',1,14,'Check for yellow skin or eyes','Daily','In daylight, gently press baby\'s forehead or nose. If the skin looks yellow, or yellow spreads to the belly, legs or eyes, call your doctor — especially if baby is very sleepy or feeding poorly.'],
+['car','health',0,800,'Rear-facing car seat, every ride','Every ride','Harness snug (you can\'t pinch a fold at the shoulder), chest clip at armpit level, no bulky clothes under the straps.'],
+['hands','health',0,90,'Clean hands, healthy visitors','Daily','Wash hands before holding baby. Ask anyone unwell to visit later, and keep baby away from smoke.'],
+['sun','health',0,180,'Shade, not sun','Daily','Keep babies under 6 months out of direct sun with shade, light long clothing and a hat. Watch for overheating in hot weather.'],
+['proof','health',120,400,'Babyproof one area this week','Weekly','Anchor furniture, cover sockets, lock cupboards, add stair gates, and move cords, small objects, button batteries and medicines out of reach.'],
+['skin','play',0,90,'Skin-to-skin cuddles','Daily','Baby in just a diaper on your bare chest, a blanket over you both. Calms baby, steadies breathing and helps milk supply.'],
+['tummy','play',0,270,'Tummy time','Several times','TUMMY'],
+['talk','play',0,800,'Talk, sing and read','Daily','Narrate what you\'re doing, sing, and share a short book. Every word builds baby\'s brain, even before they understand.'],
+['floor','play',150,800,'Floor play','Daily','Plenty of safe floor time to roll, sit, crawl and cruise. Keep time in seats, swings and carriers short while awake.'],
+['screen','play',0,540,'No screens','Daily','Avoid screens before 18 months — video calls with family are fine.'],
+['rest','mom',0,90,'Rest, eat, drink','Daily','Sleep when you can, keep water and a snack where you feed, and say yes to help with meals and chores.'],
+['mood','mom',0,365,'Check in with yourself','Daily','Baby blues usually pass within 2 weeks. If you feel low, anxious or numb for longer — or have thoughts of harming yourself or baby — tell your doctor right away. It\'s common and treatable.'],
+['pp','mom',14,84,'Your own postpartum check-up','Once','Book a check-up with your doctor if you haven\'t. Bring questions about healing, bleeding, feeding, mood and contraception.']
+];
+
+const TL=[
+[0,0,'Day 1','Hello, world',['Skin-to-skin and a first feed within the first hour if you can.','Colostrum comes in tiny amounts — exactly what baby needs. Offer feeds 8–12+ times.','Expect at least 1 wet diaper and black, sticky meconium poop.','Lots of sleep: newborns sleep 14–17 hours a day in short stretches.','Hospital checks, vitamin K and first vaccines follow your local schedule.'],'Baby\'s tummy is about the size of a cherry — 5–7 ml per feed.'],
+[1,1,'Day 2','Getting to know each other',['Aim for 2+ wet diapers today.','Night two is often a cluster-feeding marathon — it\'s normal and helps your milk come in.','Back to sleep, every sleep, on a firm flat surface.','Keep the cord stump clean and dry.'],'Baby already knows your voice and your smell from the womb.'],
+[2,2,'Day 3','Milk is on its way',['Milk often comes in between days 2 and 5 — breasts may feel full and warm.','3+ wet diapers; poop starts turning greenish.','Check for yellow skin or eyes: jaundice often peaks around days 3–5.','The first pediatrician visit is usually due within 3–5 days of birth.'],'Tummy has grown to about the size of a walnut — around 22–27 ml.'],
+[3,3,'Day 4','Finding a rhythm',['4+ wet diapers today.','Some weight loss in the first days is normal — your doctor will check it.','Feeling weepy? Baby blues are common from days 3 to 10.','Bright and chatty by day, dim and quiet at night.'],'Newborns cry without tears — tear production starts a few weeks later.'],
+[4,5,'Days 5–6','Wet diapers, happy baby',['From now on, 6+ wet diapers a day shows baby is feeding well.','Poop turns mustard-yellow and seedy (breastfed) or tan (formula).','Feed on cue: rooting and hand-sucking come before crying.','Rest whenever baby sleeps.'],'Baby sees most clearly at 20–30 cm — the distance to your face while feeding.'],
+[6,6,'Day 7','One whole week!',['Tummy now holds about 45–60 ml — roughly an apricot.','The cord can fall off any day between 1 and 3 weeks.','Stick to sponge baths until the belly button heals.','Take a photo — you made it through week one.'],'The grasp reflex is strong enough for baby to grip your finger tightly.'],
+[7,13,'Week 2','Back to birth weight',['Most babies are back to birth weight by 10–14 days.','Start tummy time: 3–5 minutes, 2–3 times a day, on your chest or a mat.','Breastfed or mixed-fed? Ask about daily vitamin D drops.','Some clinics do a 2-week weight check.'],'Babies are born with around 300 bones; many fuse together as they grow.'],
+[14,20,'Week 3','Growth spurt ahead',['A growth spurt around 2–3 weeks can mean extra-hungry, fussy days.','Once the cord is off and healed: first proper tub bath.','File those fast-growing nails.','A short walk in the shade can do you both good.'],'Newborns can pick out their own mother\'s milk by smell.'],
+[21,29,'Week 4','One month old',['1-month checkup: weight, length, head size and feeding questions.','Crying usually builds and peaks around 6 weeks — this is normal.','If crying overwhelms you, lay baby safely in the crib and take a break. Never shake a baby.','Tummy holds about 80–150 ml now — roughly an egg.'],'Baby can follow a slowly moving face with their eyes for a moment.'],
+[30,44,'Weeks 5–6','Peak fuss, first smiles',['Fussiness often peaks around 6 weeks — it gets better from here.','Watch for the first real social smile (6–8 weeks).','Book your own postpartum check-up if you haven\'t yet.','Another growth spurt is common around 6 weeks.'],'Bold black-and-white patterns are the easiest things for baby to see.'],
+[45,62,'Weeks 7–8','Two months',['2-month checkup and vaccines.','Tummy time adds up to 15–30 minutes a day by now.','Stop swaddling as soon as baby tries to roll.','Night stretches often start getting longer.'],'Colours start to appear — bold reds first.'],
+[63,91,'Month 3','Coos and conversations',['Talk, then pause — baby will coo back.','Hands are fascinating and often end up in the mouth.','Set up a simple, repeatable bedtime routine.','Drooling picks up — it isn\'t always teething.'],'Eyes are learning to team up; occasional crossing fades by about 4 months.'],
+[92,121,'Month 4','Giggles and grabs',['4-month checkup and vaccines.','Sleep may get choppier around now — keep the routine steady.','Rolling can start any day: never leave baby alone on a bed or changing table.','Offer toys to grab, shake and mouth.'],'Babies can tell a happy voice from an angry one by now.'],
+[122,151,'Month 5','Getting ready',['Start babyproofing before baby is on the move.','Watch for solids readiness: steady head, sitting with support, interest in your food.','Lots of floor time to practise rolling.','Read together every day.'],'Depth perception is switching on, so baby reaches more accurately.'],
+[152,182,'Month 6','Half a year!',['6-month checkup and vaccines.','Start solids around 6 months — iron-rich foods first, new allergens one at a time.','Offer sips of water from an open cup with meals.','First tooth? Brush twice a day with a rice-grain smear of fluoride toothpaste.','Keep baby\'s crib in your room for at least the first 6 months.'],'Baby now knows familiar faces and may laugh out loud.'],
+[183,243,'Months 7–8','Sitting up, digging in',['Move from smooth purées to mashed, lumpy and soft finger foods.','2–3 meals a day plus milk feeds.','Stranger shyness may begin — a sign of healthy attachment.','Anchor furniture and lock cupboards.'],'Baby is learning that things still exist when out of sight.'],
+[244,273,'Month 9','On the move',['9-month checkup, including a development check.','Crawling, scooting or bottom-shuffling — all count.','Stair gates up; small objects and button batteries out of reach.','Peekaboo is now hilarious.'],'Some babies skip crawling and go straight to standing.'],
+[274,334,'Months 10–11','Cruising along',['Pulling to stand and cruising along furniture.','Pincer grasp for small, soft finger foods.','Avoid whole nuts, whole grapes and other choking risks.','Waving bye-bye and clapping may appear.'],'Baby understands far more words than they can say.'],
+[335,395,'Month 12','Happy first birthday!',['12-month checkup and vaccines.','Whole cow\'s milk and honey are OK from 12 months.','First dental visit around now.','Start moving from bottles to open or straw cups.'],'Eye colour has usually settled by around the first birthday.'],
+[396,486,'Month 15','Little steps',['15-month checkup.','Most toddlers are walking or nearly there.','Encourage self-feeding with fingers and a spoon.','Name things all day long.'],'Toddlers learn by copying you — chores become play.'],
+[487,600,'Month 18','Busy explorer',['18-month checkup with a development screen.','Try simple one-step requests like "give me the ball".','Climbing everything: supervise and secure furniture.','Keep screens minimal; video calls are fine.'],'Many 18-month-olds say several words besides mama and dada.'],
+[601,800,'Month 24','Two years old!',['24-month checkup and development screen.','Two-word phrases like "more milk".','Keep the car seat rear-facing as long as the seat allows.','Name feelings to help with big emotions.'],'Toddlers check your face to decide how to react to something new.']
+];
+
+const MS=[
+['m1','move',0,'Strong newborn reflexes: grasp, rooting and startle'],['m2','move',1,'Lifts head briefly during tummy time'],['m3','move',2,'Holds head up when on tummy'],['m4','move',2,'Moves both arms and both legs'],['m5','move',4,'Holds head steady when held upright'],['m6','move',4,'Pushes up onto elbows on tummy'],['m7','move',4,'Brings hands to mouth and swings at toys'],['m8','move',6,'Rolls from tummy to back'],['m9','move',6,'Pushes up on straight arms'],['m10','move',6,'Leans on hands to sit'],['m11','move',9,'Sits without support'],['m12','move',9,'Crawls, scoots or shuffles (some skip this!)'],['m13','move',12,'Pulls up to stand'],['m14','move',12,'Cruises along furniture'],['m15','move',15,'Takes a few steps alone'],['m16','move',18,'Walks without holding on'],['m17','move',18,'Climbs on and off a sofa or chair'],['m18','move',24,'Runs and kicks a ball'],
+['t1','talk',0,'Communicates by crying'],['t2','talk',2,'Makes sounds other than crying'],['t3','talk',2,'Reacts to loud sounds'],['t4','talk',4,'Coos — "oooh", "aah"'],['t5','talk',4,'Makes sounds back when you talk'],['t6','talk',6,'Takes turns making sounds with you'],['t7','talk',6,'Blows raspberries and squeals'],['t8','talk',9,'Babbles "mamama", "bababa"'],['t9','talk',9,'Lifts arms to be picked up'],['t10','talk',12,'Waves bye-bye'],['t11','talk',12,'Calls a parent "mama", "dada" or a special name'],['t12','talk',12,'Understands "no"'],['t13','talk',15,'Says 1–2 words besides mama or dada'],['t14','talk',15,'Points to ask for something'],['t15','talk',18,'Says 3 or more words besides mama or dada'],['t16','talk',18,'Follows one-step directions without gestures'],['t17','talk',24,'Puts two words together: "more milk"'],['t18','talk',24,'Points to at least two body parts'],
+['s1','social',0,'Calms to your voice, touch or smell'],['s2','social',2,'Smiles when you talk or smile — the social smile!'],['s3','social',2,'Looks at your face and seems happy to see you'],['s4','social',4,'Smiles on their own to get your attention'],['s5','social',4,'Chuckles when you play'],['s6','social',6,'Knows familiar people'],['s7','social',6,'Laughs, and loves the mirror'],['s8','social',9,'Shy or clingy with strangers'],['s9','social',9,'Laughs at peekaboo'],['s10','social',9,'Looks when you call their name'],['s11','social',12,'Plays games like pat-a-cake'],['s12','social',15,'Hugs, claps and shows you things they like'],['s13','social',18,'Explores but checks you\'re close by'],['s14','social',18,'Helps you dress them'],['s15','social',24,'Notices when someone is hurt or upset'],
+['l1','learn',2,'Watches you as you move'],['l2','learn',2,'Looks at a toy for several seconds'],['l3','learn',4,'Looks at their hands with interest'],['l4','learn',6,'Puts things in their mouth to explore'],['l5','learn',6,'Reaches to grab a toy they want'],['l6','learn',9,'Looks for things dropped out of sight'],['l7','learn',9,'Bangs two things together'],['l8','learn',12,'Puts things in a container'],['l9','learn',12,'Looks for things you hide'],['l10','learn',15,'Uses things the right way — phone, cup, book'],['l11','learn',15,'Stacks two small objects'],['l12','learn',18,'Copies you doing chores'],['l13','learn',24,'Plays with switches, knobs and buttons'],['l14','learn',24,'Holds something in one hand while using the other'],
+['f1','feed',0,'Latches or takes the bottle, 8–12 feeds a day'],['f2','feed',0.5,'Back to birth weight'],['f3','feed',1,'Gets through growth-spurt cluster feeds'],['f4','feed',2,'Feeds become quicker and more efficient'],['f5','feed',4,'Opens mouth on seeing breast or bottle'],['f6','feed',5,'Shows signs of readiness for solids'],['f7','feed',6,'First tastes of solid food'],['f8','feed',6,'Closes lips to show they\'re full'],['f9','feed',6,'Sips water from an open cup you hold'],['f10','feed',8,'Eats mashed and lumpy textures'],['f11','feed',9,'Rakes food towards them with fingers'],['f12','feed',12,'Picks up small food with thumb and finger'],['f13','feed',12,'Drinks from a cup you hold'],['f14','feed',15,'Feeds themselves some food with fingers'],['f15','feed',18,'Tries to use a spoon'],['f16','feed',24,'Eats with a spoon'],
+['z1','sleep',0,'Sleeps 14–17 hours a day in short stretches'],['z2','sleep',1.5,'Night stretches start getting longer'],['z3','sleep',2.5,'Moves out of the swaddle once rolling starts'],['z4','sleep',3,'Settles into a bedtime routine'],['z5','sleep',4,'Sleeps 12–16 hours in 24 h, naps included'],['z6','sleep',6,'Often sleeps a longer stretch at night'],['z7','sleep',6,'Usually 3 naps a day'],['z8','sleep',9,'Usually 2 naps a day'],['z9','sleep',12,'Sleeps 11–14 hours in 24 h'],['z10','sleep',15,'Starts moving towards one nap'],['z11','sleep',18,'One afternoon nap'],
+['v1','senses',0,'Focuses on faces 20–30 cm away'],['v2','senses',0,'Knows your voice and smell'],['v3','senses',1,'Follows a slowly moving face for a moment'],['v4','senses',2,'Starts to see bold colours like red'],['v5','senses',3,'Eyes team up and track across the room'],['v6','senses',4,'Turns head towards your voice'],['v7','senses',4,'Reaches for things they see'],['v8','senses',5,'Sees fuller colour and judges distance better'],['v9','senses',9,'Spots tiny things like crumbs'],['v10','senses',12,'Sees nearly as well as you at a distance']
+];
+const MSC=['move','talk','social','learn','feed','sleep','senses'];
+
+const STAGES=[
+{f:0,t:14,n:'Brand-new',r:'0–2 weeks',blur:7,sat:.08,see:'Sees best 20–30 cm away — just the distance to your face while feeding. The world is soft, blurry shapes in greys, with high contrast standing out most.',hear:'Knows your voice from the womb and turns towards it. Sudden loud sounds set off the startle reflex.',feel:'Recognises your smell and can find the breast by scent. Loves being held snugly, like in the womb.',facts:['Babies are born with around 300 bones — many fuse as they grow, ending at 206 in adults.','Newborns cry without tears; tear production starts a few weeks later.','The grasp reflex is so strong that baby will curl their fingers tightly round yours.'],play:['Face time: hold baby 20–30 cm from your face, talk and make slow expressions.','Skin-to-skin cuddles during the day.','Gentle tummy time lying on your chest.','Hum the same lullaby every day — familiar sounds soothe.'],tips:['Feed on cues, not the clock: expect 8–12 feeds a day.','Sleep when baby sleeps, even for 20 minutes.','Log feeds and diapers in the Today tab to share at the first checkup.','Visitors can wait — protect your rest.']},
+{f:15,t:42,n:'Little watcher',r:'2–6 weeks',blur:5,sat:.18,see:'Starts following a slowly moving face or toy for a moment. Bold black-and-white patterns are fascinating.',hear:'Quiets and listens when you talk, and may startle less at familiar household sounds.',feel:'Calms faster when you pick them up — they know you.',facts:['Crying often peaks around 6 weeks and then slowly eases — a phase, not a sign you\'re doing anything wrong.','The first real social smile usually arrives between 6 and 8 weeks.','Baby\'s tummy grows from cherry-size at birth to about egg-size by one month.'],play:['Black-and-white cards beside the changing mat.','Move a rattle slowly side to side for baby to follow.','Short tummy time after naps — get down at eye level.','Gentle baby massage after a bath.'],tips:['Fussy evenings are normal: try dim lights, swaddling, shushing, gentle swaying and sucking.','Growth spurts around 2–3 and 6 weeks mean extra feeds for a few days.','If crying overwhelms you, put baby safely in the crib and take 10 minutes. Never shake a baby.','Say yes to every offer of help.']},
+{f:43,t:90,n:'Smiley stage',r:'6 weeks–3 months',blur:3.2,sat:.45,see:'Colours start to appear — reds first. Watches you move around the room and studies faces closely.',hear:'Coos back when you talk — your first little conversations.',feel:'Discovers their own hands and loves to watch and suck them.',facts:['Babies see bold colours like red well before soft pastels.','By about 2 months, baby can hold their head up for short moments on their tummy.','Wobbly, crossing eyes are normal early on; they should work together by about 4 months.'],play:['Copy baby\'s coos, then wait — take turns "talking".','Hang a toy within swatting range during floor play.','Let baby look into a baby-safe mirror.','Sing songs with gentle arm and leg movements.'],tips:['2-month checkup and vaccines — bring a list of questions.','Stop swaddling once baby tries to roll.','Start a simple bedtime routine.','Build tummy time to 15–30 minutes a day in total.']},
+{f:91,t:150,n:'Giggles and grabs',r:'3–5 months',blur:1.8,sat:.75,see:'Eyes now team up for depth, and baby reaches for what they see. Colour vision is filling in.',hear:'Turns towards your voice and towards new sounds.',feel:'Grabs, shakes and mouths everything — the mouth is a top exploring tool.',facts:['Many babies laugh out loud for the first time around 3–4 months.','Drooling increases a lot around now — not always a sign of teething.','Babies this age can already tell happy and angry voices apart.'],play:['Rattles and soft toys to grab and shake.','Tickle games and silly faces for giggles.','Roll a ball slowly in front of baby during tummy time.','Board books with bold pictures.'],tips:['4-month checkup and vaccines.','Sleep may change around 4 months — keep the routine steady.','Never leave baby alone on a raised surface; rolling starts suddenly.','Start babyproofing now, before crawling.']},
+{f:151,t:240,n:'Sitting and tasting',r:'5–8 months',blur:.9,sat:1,see:'Sees across the room in full colour and judges distance much better.',hear:'Responds to the tone of your voice and starts to recognise their name.',feel:'Knows familiar people and may become wary of strangers.',facts:['Solids usually start around 6 months — iron-rich foods are a top priority.','The first tooth often appears between 6 and 10 months, usually a bottom front one.','Babies are tuning in to the sounds of the languages they hear most.'],play:['Peekaboo with a light scarf.','Let baby drop toys and watch them fall — it\'s a science experiment!','Bath toys that pour and float.','Point at things and name them.'],tips:['Readiness for solids: steady head, sits with support, interested in food.','Introduce common allergens like egg and smooth peanut early, one at a time — ask your doctor first if baby has severe eczema.','Offer sips of water from an open cup with meals.','Brush the first tooth with a rice-grain smear of fluoride toothpaste.']},
+{f:241,t:365,n:'On the move',r:'8–12 months',blur:.4,sat:1,see:'Spots tiny things like crumbs and picks them up between thumb and finger.',hear:'Understands simple words like "no" and "bye-bye", and copies sounds.',feel:'Knows things still exist when hidden — and may protest when you leave the room.',facts:['Separation anxiety around 8–10 months is a sign of healthy attachment.','Some babies skip crawling and go straight to standing or bottom-shuffling.','Eye colour can keep changing until around the first birthday.'],play:['Hide a toy under a cup and let baby find it.','Stacking cups and putting things in boxes.','Pat-a-cake and waving games.','A sturdy push toy for cruisers.'],tips:['Keep small objects, coins and button batteries out of reach.','Finger foods should be soft and squashable — no whole nuts or whole grapes.','Stair gates and furniture anchors are a must now.','Talk through your day — baby understands far more than they can say.']},
+{f:366,t:540,n:'First steps',r:'12–18 months',blur:0,sat:1,see:'Sees nearly as well as you at a distance — sharpness keeps improving through the preschool years.',hear:'Follows simple directions with gestures and loves animal sounds.',feel:'Shows affection with hugs and claps when excited.',facts:['Most toddlers take their first steps alone between about 9 and 15 months.','Toddlers understand many more words than they can say.','Honey and whole cow\'s milk are fine from 12 months.'],play:['Read and name pictures; let baby point.','Shape sorters and stacking blocks.','Dance to music together.','Pretend play with a toy phone, cup or brush.'],tips:['First dental visit around the first birthday.','Move from bottles to open and straw cups.','Family foods: 3 meals and 2 snacks.','Keep the car seat rear-facing as long as the seat allows.']},
+{f:541,t:9999,n:'Little talker',r:'18–24 months',blur:0,sat:1,see:'Recognises favourite people and things in photos and books.',hear:'Learns new words fast and follows one-step requests.',feel:'Notices when others are upset and checks your face in new situations.',facts:['Around 2 years, many toddlers put two words together, like "more milk".','Toddlers look at your face to decide how to react to something new.','Copying you is how toddlers learn — chores become play.'],play:['Kick and roll a ball.','Scribble with chunky crayons.','Simple 2–4 piece puzzles.','Read the same book again (and again).'],tips:['The 18- and 24-month checkups include development screening.','Name feelings out loud to help with big emotions.','Keep screen time minimal — video calls are fine.','Offer a choice between two things to reduce battles.']}
+];
+
+const TIPS=[
+['feed',0,60,'Feed on cues','Rooting, hand-sucking and lip-smacking are early hunger signs. Crying is a late one — easier to feed a calm baby.'],
+['feed',0,180,'A comfortable latch','Mouth wide open, lips flanged out, more of the lower areola in baby\'s mouth. Pain beyond the first few seconds? Ask a lactation consultant.'],
+['feed',0,365,'Paced bottle feeding','Hold baby fairly upright with the bottle level, and pause often so baby sets the pace.'],
+['feed',0,180,'No water yet','Under 6 months, breast milk or formula covers all fluid needs — even in hot weather. Just offer feeds more often.'],
+['feed',150,365,'Ready for solids?','Steady head control, sitting with support, interest in food, and no longer pushing food out with the tongue.'],
+['feed',170,800,'Choking-safe foods','Soft, squashable pieces. Quarter grapes lengthways; no whole nuts, popcorn or hard raw veg. Always seated and supervised.'],
+['feed',0,365,'No honey before 1','Honey can cause infant botulism — wait until after the first birthday.'],
+['feed',170,400,'Allergens early','Introduce common allergens like egg and peanut (as smooth paste, never whole) early, one at a time. Ask your doctor first if baby has severe eczema or a known allergy.'],
+['sleep',0,365,'The ABC of safe sleep','Alone, on their Back, in a Crib that\'s firm, flat and empty. Share a room, not a bed.'],
+['sleep',0,365,'Not too warm','Dress baby in about one more layer than you\'d wear, keep the room comfortably cool, and no hats for sleep indoors.'],
+['sleep',0,90,'Day vs night','Bright, social days and dim, boring nights help set baby\'s body clock.'],
+['sleep',60,800,'Drowsy but awake','Putting baby down sleepy but awake helps them learn to fall asleep on their own.'],
+['sleep',0,365,'Car seats are for cars','If baby falls asleep in a car seat, swing or carrier, move them to a flat crib when you can.'],
+['soothe',0,120,'Calming toolkit','Swaddling (until rolling), shushing or white noise, gentle swaying and sucking — they work best together.'],
+['soothe',0,180,'Check the basics','Hungry? Wet? Too hot or cold? Needs a burp? Overtired? Work through the list calmly.'],
+['soothe',0,800,'It\'s OK to step away','Overwhelmed? Put baby safely on their back in the crib, close the door and take 10 minutes. Never shake a baby.'],
+['soothe',90,800,'Teething relief','A clean, chilled (not frozen) teething ring or a gentle gum rub with a clean finger. Avoid benzocaine gels and amber necklaces.'],
+['care',0,21,'Cord care','Keep it dry and open to the air. It falls off on its own — never pull it.'],
+['care',0,800,'Bath safety','Water about 37–38°C. Gather everything first and keep one hand on baby. Never leave them, even for a moment.'],
+['care',0,365,'Diaper rash','Change often, let skin air-dry, and use a thick zinc barrier cream. See your doctor if it blisters or doesn\'t improve in a few days.'],
+['care',0,180,'Sun and heat','Keep babies under 6 months out of direct sun. Shade, light clothes and a hat; avoid the hottest hours.'],
+['health',0,90,'Fever under 3 months','38.0°C or higher is an emergency — call your doctor or go to the ER straight away.'],
+['health',0,800,'Vaccines on time','Follow your national vaccine schedule and bring baby\'s vaccine record to every visit.'],
+['health',0,800,'Taking a temperature','A digital thermometer is most reliable. Ask your pediatrician which method suits baby\'s age.'],
+['health',0,800,'Medicines','Only give medicines your doctor recommends, measured with the syringe that comes with them. Never give aspirin.'],
+['play',0,90,'Tummy time tricks','Lie baby on your chest, roll a small towel under their arms, or get face-to-face on the floor.'],
+['play',0,800,'Serve and return','When baby coos, babbles or points, respond and wait for their reply — these back-and-forths build the brain.'],
+['play',90,800,'Read every day','Board books, pointing and naming. Reading the same book again and again is great for learning.'],
+['mom',0,90,'Blues or something more?','Tearfulness in the first 2 weeks is common. If low mood, anxiety or numbness lasts longer or feels heavy, tell your doctor — it\'s treatable.'],
+['mom',0,90,'Healing takes time','Rest, eat well and drink water. Call your doctor for heavy bleeding, fever or severe pain.'],
+['mom',0,365,'Feed yourself too','Keep water and a one-handed snack wherever you feed.'],
+['mom',0,800,'Share the load','Hand over a feed, a bath or a walk. Taking breaks makes you a better parent, not a worse one.']
+];
+
+/* ---------- STATE ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const parseD=s=>{if(!s||!/^\d{4}-\d\d-\d\d$/.test(s))return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const todayD=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ddiff=(a,b)=>Math.round((b-a)/DAY);
+const LS='littledays-v1';
+let S={profile:null,ms:{},days:{}};
+try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);S={profile:o.profile||null,ms:o.ms||{},days:o.days||{}}}}catch(e){}
+const ui={view:'today',dseg:'check',mcat:'all',mview:null,stage:null,tcat:'all',tAge:true,ftype:'breast'};
+let DB=null,uid=null;const timers={},busy={};
+
+function saveLocal(){
+  const ks=Object.keys(S.days).sort();while(ks.length>60)delete S.days[ks.shift()];
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+}
+function docData(n){if(n==='profile')return {...S.profile};if(n==='milestones')return {ms:S.ms};return JSON.parse(JSON.stringify(S.days[n.slice(4)]||{}))}
+function persist(n){saveLocal();if(!DB)return;clearTimeout(timers[n]);timers[n]=setTimeout(()=>flush(n),700)}
+async function flush(n){
+  if(busy[n]){busy[n]=2;return}busy[n]=1;
+  try{await DB.collection('data/users/'+uid).doc(n).set(docData(n))}catch(e){}
+  const again=busy[n]===2;busy[n]=0;if(again)flush(n);
+}
+
+function age(){
+  const demo=!S.profile;
+  const p=S.profile||{name:'Your baby',birth:key(new Date(Date.now()-21*DAY)),feeding:'breast'};
+  const b=parseD(p.birth)||todayD();
+  const days=Math.max(0,ddiff(b,todayD()));
+  let cd=days,early=0;const du=parseD(p.due);
+  if(du){const e=ddiff(b,du);if(e>=14){early=e;cd=days-e}}
+  return {p,demo,days,early,cdays:Math.max(0,cd),before:cd<0?-cd:0};
+}
+function fmtAge(d){
+  if(d<14)return d===1?'1 day':d+' days';
+  if(d<56){const w=Math.floor(d/7),r=d%7;return w+' weeks'+(r?', '+r+(r>1?' days':' day'):'')}
+  const m=Math.floor(d/30.4375),w=Math.floor((d-m*30.4375)/7);
+  if(m<24)return m+(m>1?' months':' month')+(w?', '+w+(w>1?' weeks':' week'):'');
+  const y=Math.floor(m/12),mm=m%12;return y+' years'+(mm?', '+mm+' months':'');
+}
+function whenTxt(m){if(m===0)return 'From birth';if(m<1)return 'Around 2 weeks';if(m<1.5)return 'Around 1 month';return 'Around '+(m%1?m:m)+' months'}
+function inTxt(m,cm){const d=Math.round((m-cm)*30.4375);if(d<=0)return 'Any time now';if(d<14)return 'In about '+d+' days';if(d<60)return 'In about '+Math.round(d/7)+' weeks';return 'In about '+Math.round(d/30.4375)+' months'}
+const dayS=k=>S.days[k]||(S.days[k]={feeds:[],wet:0,dirty:0,tummy:0,done:{}});
+const catChip=(c,small)=>`<span class="dot" style="background:${CATS[c][1]}"></span>${small?'':esc(CATS[c][0])}`;
+const tlNow=d=>TL.find(t=>d>=t[0]&&d<=t[1])||TL[TL.length-1];
+const stageOf=d=>STAGES.findIndex(s=>d>=s.f&&d<=s.t);
+
+/* ---------- HEADER + TODAY ---------- */
+function ring(days){
+  const r=84,C=2*Math.PI*r,yr=Math.floor(days/365),fr=(days%365)/365,ang=fr*2*Math.PI-Math.PI/2;
+  const seg=C/12;
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Year ${yr+1} progress"><circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--card)" stroke-width="16" stroke-dasharray="${seg-4} 4" transform="rotate(-90 100 100)"/>
+  <circle cx="100" cy="100" r="${r}" fill="none" stroke="var(--acc)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${Math.max(1,fr*C)} ${C}" transform="rotate(-90 100 100)"/>
+  <circle cx="${100+r*Math.cos(ang)}" cy="${100+r*Math.sin(ang)}" r="11" fill="var(--card)" stroke="var(--acc)" stroke-width="4"/></svg>
+  <div class="c"><span>${yr?'Year '+(yr+1)+' · ':''}Day</span><b>${days+1}</b><span>${Math.round(fr*100)}% of year ${yr+1}</span></div>`;
+}
+function renderHeader(a){
+  $('#hd-name').textContent=a.p.name||'Your baby';
+  $('#hd-age').textContent=fmtAge(a.days)+' old'+(a.early?' · corrected '+(a.before?'— before due date':fmtAge(a.cdays)):'');
+  $('#demo').hidden=!a.demo;
+}
+function wetT(d){return d<4?d+1:6}
+function feedT(d){return d<61?'Typical 8–12':d<181?'Typical 6–8':d<366?'Plus meals':''}
+function dirtyT(d,f){if(d<2)return 'Black, sticky';if(d<4)return 'Turning green';if(d<43)return f==='formula'?'Usually 1–4, tan':'Usually 3+, yellow';return 'Varies — some go days'}
+function ago(ts){const m=Math.round((Date.now()-ts)/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);return h+' h '+(m%60)+' min ago'}
+function renderLog(a){
+  const k=key(todayD()),s=S.days[k]||{feeds:[],wet:0,dirty:0,tummy:0};
+  const last=s.feeds.length?s.feeds[s.feeds.length-1]:null;
+  const tT=a.days<50?15:30;
+  const T=(id,lb,c,n,unit,sub,plus)=>`<div class="tile"><div class="lb">${catChip(c,1)}${lb}</div><div class="n">${n}${unit?' <small>'+unit+'</small>':''}</div><div class="s">${sub}</div><div class="row"><button class="minus" data-act="log" data-k="${id}" data-d="-1" aria-label="Undo ${lb}">−</button><button class="plus" data-act="log" data-k="${id}" data-d="1">${plus}</button></div></div>`;
+  $('#log').innerHTML=
+    T('feeds','Feeds','feed',s.feeds.length,'',(last?'Last '+ago(last):'No feeds yet')+(feedT(a.days)?'<br>'+feedT(a.days):''),'+ Feed')+
+    T('wet','Wet','diaper',s.wet,a.days<366?'/ '+wetT(a.days)+'+':'',a.days<31?'Goal for day '+(a.days+1):'Pale, frequent pee is good','+ Wet')+
+    T('dirty','Poop','diaper',s.dirty,'',dirtyT(a.days,a.p.feeding),'+ Poop')+
+    (a.days<=270?T('tummy','Tummy time','play',s.tummy,'/ '+tT+' min',a.days<50?'Build up slowly':'Short, watched sessions','+ 5 min'):T('tummy','Floor play','play',s.tummy,'min','Rolling, crawling, cruising','+ 5 min'));
+  $('#log-date').textContent=todayD().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
+}
+function renderToday(a){
+  $('#ring').innerHTML=ring(a.days);
+  const t=tlNow(a.days),st=STAGES[Math.max(0,stageOf(a.cdays))];
+  $('#hero-txt').innerHTML=`<h1>${esc(a.p.name||'Your baby')} is ${esc(fmtAge(a.days))} old</h1><p><b>${esc(t[2])}:</b> ${esc(t[3])}</p><p class="small mute">Stage: ${esc(st.n)} · ${esc(st.r)}</p>`;
+  renderLog(a);
+  $('#focus').innerHTML=`<h3>${esc(t[2])} · ${esc(t[3])}</h3><ul>${t[4].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul>`;
+  const list=duties(a),k=key(todayD()),dn=(S.days[k]||{done:{}}).done||{},c=list.filter(d=>dn[d[0]]).length;
+  $('#dprog').innerHTML=`<b>${c} of ${list.length} done today</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${c===list.length?'All done — wonderful work, mama.':'Tick them off in the Duties tab.'}</span>`;
+  const cm=a.cdays/30.4375;
+  const nx=MSC.map(cat=>MS.find(m=>m[1]===cat&&!S.ms[m[0]]&&m[2]>cm)).filter(Boolean).sort((x,y)=>x[2]-y[2]).slice(0,3);
+  const now=MS.filter(m=>m[2]<=cm&&m[2]>cm-2.5&&!S.ms[m[0]]).slice(-2);
+  $('#nextms').innerHTML=(now.length?'<div class="small mute" style="font-weight:800">Around now, baby may…</div>'+now.map(m=>`<div class="mrow">${catChip(m[1],1)}<div><b>${esc(m[3])}</b><div class="when">${esc(CATS[m[1]][0])} · ${whenTxt(m[2])}</div></div></div>`).join(''):'')+
+    '<div class="small mute" style="font-weight:800;margin-top:8px">Next up</div>'+nx.map(m=>`<div class="mrow">${catChip(m[1],1)}<div><b>${esc(m[3])}</b><div class="when">${esc(CATS[m[1]][0])} · ${inTxt(m[2],cm)}</div></div></div>`).join('');
+  const f=st.facts[a.days%st.facts.length];
+  $('#tfact').innerHTML=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Did you know?</b>${esc(f)}</div>`;
+}
+
+/* ---------- DUTIES ---------- */
+function duties(a){const f=a.p.feeding||'breast';return DUTIES.filter(d=>a.days>=d[2]&&a.days<=d[3]&&(!d[7]||d[7].includes(f)))}
+function tummyTxt(d){return d<50?'Start with 3–5 minutes, 2–3 times a day, while baby is awake and watched. Build up to 15–30 minutes in total by about 7 weeks.':'Aim for at least 30 minutes a day in short, supervised sessions while awake, until baby is on the move.'}
+function renderDuties(a){
+  document.querySelectorAll('[data-act=dseg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ui.dseg));
+  $('#d-check').hidden=ui.dseg!=='check';$('#d-time').hidden=ui.dseg!=='time';
+  const list=duties(a),dn=(S.days[key(todayD())]||{done:{}}).done||{},c=list.filter(d=>dn[d[0]]).length;
+  const groups=[...new Set(list.map(d=>d[1]))];
+  $('#d-check').innerHTML=`<div class="card"><b>${esc(fmtAge(a.days))} old — ${list.length} things for today</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${c} done · ticks reset each morning</span></div>`+
+    groups.map(g=>`<div class="grp"><h3>${catChip(g)}</h3>${list.filter(d=>d[1]===g).map(d=>`<button class="duty" data-act="duty" data-id="${d[0]}" aria-pressed="${!!dn[d[0]]}"><span class="ck"></span><span><span class="tt">${esc(d[4])}</span><span class="fq">${esc(d[5])}</span><span class="dd">${esc(d[6]==='TUMMY'?tummyTxt(a.days):d[6])}</span></span></button>`).join('')}</div>`).join('');
+  $('#d-time').innerHTML='<div class="tl">'+TL.map(t=>{const cls=a.days>t[1]?'past':a.days>=t[0]?'now':'';
+    return `<div class="tl-it ${cls}"><div class="tl-l">${esc(t[2])}</div><div class="tl-b"><div class="tl-in">${cls==='now'?'<span class="badge">You are here</span>':''}<h3>${esc(t[3])}</h3><ul>${t[4].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul><div class="tl-x"><b>Fun fact:</b> ${esc(t[5])}</div></div></div></div>`}).join('')+'</div>';
+}
+
+/* ---------- MILESTONES ---------- */
+function renderMs(a){
+  const vd=ui.mview==null?a.cdays:ui.mview,cm=vd/30.4375;
+  $('#ms-slider').value=Math.min(730,vd);
+  $('#ms-age').textContent=fmtAge(vd);
+  $('#ms-rs').hidden=ui.mview==null;
+  $('#ms-corr').textContent=a.early?'Using corrected age — baby arrived '+Math.round(a.early/7)+' weeks early.':'Slide to peek at any age up to 2 years.';
+  $('#ms-next').innerHTML=MSC.map(c=>{const m=MS.find(x=>x[1]===c&&!S.ms[x[0]]&&x[2]>cm);if(!m)return '';
+    return `<div class="card"><div class="cat">${catChip(c)}</div><b>${esc(m[3])}</b><div class="w">${whenTxt(m[2])} · ${inTxt(m[2],cm)}</div></div>`}).join('')||'<div class="card">All caught up!</div>';
+  $('#ms-cats').innerHTML=`<button class="chip" data-act="mcat" data-c="all" aria-pressed="${ui.mcat==='all'}">Around now</button>`+MSC.map(c=>`<button class="chip" data-act="mcat" data-c="${c}" aria-pressed="${ui.mcat===c}">${catChip(c)}</button>`).join('');
+  const cats=ui.mcat==='all'?MSC:[ui.mcat];
+  $('#ms-path').innerHTML=cats.map(c=>{
+    const all=MS.filter(m=>m[1]===c);let nextFound=false;
+    const steps=all.map((m,i)=>{let st,lab;
+      if(S.ms[m[0]]){st='done';lab='Done '+new Date(S.ms[m[0]]).toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+      else if(m[2]<=cm){st='now';lab=whenTxt(m[2])+' · tap when baby does it'}
+      else if(!nextFound){nextFound=true;st='next';lab=whenTxt(m[2])+' · '+inTxt(m[2],cm)}
+      else{st='later';lab=whenTxt(m[2])}
+      return {m,i,st,lab}});
+    const shown=ui.mcat==='all'?steps.filter(s=>s.st==='next'||(s.m[2]>cm-2.5&&s.m[2]<=cm+2)):steps;
+    if(!shown.length)return '';
+    return `<h3>${catChip(c)} <span class="small mute" style="font-family:Nunito,sans-serif">· level ${steps.filter(s=>s.st==='done').length} of ${all.length}</span></h3>`+shown.map(s=>`<button class="step ${s.st}" style="--c:${CATS[c][1]}" data-act="ms" data-id="${s.m[0]}" aria-pressed="${s.st==='done'}"><span class="lv">${s.st==='done'?'✓':s.i+1}</span><span class="tx"><b>${esc(s.m[3])}${s.st==='next'?'<span class="tag">Next</span>':''}</b><span>${esc(s.lab)}</span></span></button>`).join('');
+  }).join('');
+}
+
+/* ---------- WORLD ---------- */
+const FACE=`<svg viewBox="0 0 240 200" role="img" aria-label="Illustration of a parent's face as baby sees it"><rect width="240" height="200" fill="#bfe3f5"/><circle cx="200" cy="40" r="22" fill="#ffd23f"/><circle cx="36" cy="160" r="24" fill="#e63946"/><path d="M176 200c6-30 26-46 52-50-4 26-22 44-52 50z" fill="#2a9d55"/><ellipse cx="120" cy="198" rx="70" ry="40" fill="#7b4fa0"/><path d="M62 104c0-46 26-74 58-74s58 28 58 74c0 10-4 20-8 26H70c-4-6-8-16-8-26z" fill="#3b2418"/><ellipse cx="120" cy="108" rx="44" ry="52" fill="#f2c6a3"/><ellipse cx="102" cy="102" rx="6" ry="8" fill="#22140f"/><ellipse cx="138" cy="102" rx="6" ry="8" fill="#22140f"/><path d="M94 88q8-6 16 0M130 88q8-6 16 0" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 132q16 14 32 0" stroke="#b5404a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="122" r="7" fill="#f4a3a3" opacity=".7"/><circle cx="148" cy="122" r="7" fill="#f4a3a3" opacity=".7"/></svg>`;
+const TUM=[['Day 1','Cherry',5,'5–7 ml',14],['Day 3','Walnut',22,'22–27 ml',24],['Day 7','Apricot',45,'45–60 ml',34],['1 month','Egg',80,'80–150 ml',46]];
+function renderWorld(a){
+  const cur=Math.max(0,stageOf(a.cdays)),i=ui.stage==null?cur:ui.stage,s=STAGES[i];
+  $('#st-chips').innerHTML=STAGES.map((x,j)=>`<button class="chip" data-act="stage" data-i="${j}" aria-pressed="${j===i}">${esc(x.r)}${j===cur?' ·  now':''}</button>`).join('');
+  const tIdx=a.days<2?0:a.days<6?1:a.days<21?2:3;
+  $('#world').innerHTML=`<div class="st-h"><h2>${esc(s.n)}</h2><span class="mute small">${esc(s.r)}${i===cur?' · where '+esc(a.p.name||'baby')+' is now':''}</span></div>
+  <div class="vis"><div id="vis">${FACE}</div><div class="cap"><b>How baby sees you</b><span class="small">${esc(s.see)}</span><div class="small mute" style="margin-top:6px">Illustration only — an impression of sharpness and colour at this stage.</div></div></div>
+  <div class="sense">
+   <div class="card"><h3>${catChip('senses',1)}Hearing</h3><span class="small">${esc(s.hear)}</span></div>
+   <div class="card"><h3>${catChip('social',1)}Feeling and knowing</h3><span class="small">${esc(s.feel)}</span></div>
+   <div class="card"><h3>${catChip('learn',1)}Superpower</h3><span class="small">${esc(s.facts[0])}</span></div>
+  </div>
+  ${i<=1?`<div class="card"><h3>Tummy size</h3><span class="small mute">How much fits per feed — tiny tummies mean frequent feeds.</span><div class="tum">${TUM.map((t,j)=>`<div class="${i===cur&&j===tIdx?'on':''}"><i style="width:${t[4]}px;height:${t[4]}px;background:${['#c81d3a','#9a6b45','#f4a259','#f3e3c3'][j]};border:1px solid var(--line)"></i>${t[0]}<br>${t[1]} · ${t[3]}</div>`).join('')}</div></div>`:''}
+  <div class="card"><h3>Did you know?</h3><ul class="list">${s.facts.slice(1).map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>${catChip('play',1)} Play ideas</h3><ul class="list">${s.play.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>${catChip('mom',1)} 4 tips for this stage</h3><ul class="list">${s.tips.map((f,j)=>`<li data-n="${j+1}">${esc(f)}</li>`).join('')}</ul></div>`;
+  const sv=$('#vis svg');if(sv)sv.style.filter=`blur(${s.blur}px) saturate(${s.sat}) contrast(${1+(1-s.sat)*.4})`;
+}
+
+/* ---------- TIPS ---------- */
+function renderTips(a){
+  const cats=[...new Set(TIPS.map(t=>t[0]))];
+  $('#tp-cats').innerHTML=`<button class="chip" data-act="tcat" data-c="all" aria-pressed="${ui.tcat==='all'}">All</button>`+cats.map(c=>`<button class="chip" data-act="tcat" data-c="${c}" aria-pressed="${ui.tcat===c}">${catChip(c)}</button>`).join('');
+  $('#tp-age').checked=ui.tAge;
+  const l=TIPS.filter(t=>(ui.tcat==='all'||t[0]===ui.tcat)&&(!ui.tAge||(a.days>=t[1]&&a.days<=t[2])));
+  $('#tips').innerHTML=l.map(t=>`<div class="tip"><div class="cat">${catChip(t[0])}</div><h3>${esc(t[3])}</h3><p>${esc(t[4])}</p></div>`).join('')||'<p class="mute">No tips in this group for baby\'s age — untick the box to see all.</p>';
+}
+
+/* ---------- APP ---------- */
+const VIEWS=['today','duties','milestones','world','tips'];
+function renderAll(){const a=age();renderHeader(a);renderToday(a);renderDuties(a);renderMs(a);renderWorld(a);renderTips(a)}
+function show(v,push){
+  if(!VIEWS.includes(v))v='today';ui.view=v;
+  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
+  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(push&&location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){}}
+  window.scrollTo(0,0);
+}
+function openSheet(){
+  const p=S.profile||{};$('#pf-name').value=p.name||'';$('#pf-birth').value=p.birth||'';$('#pf-due').value=p.due||'';
+  $('#pf-birth').max=key(todayD());ui.ftype=p.feeding||'breast';setF();$('#pf-err').textContent='';
+  
+  $('#sheet').hidden=false;setTimeout(()=>$('#pf-name').focus(),50);
+}
+function setF(){document.querySelectorAll('[data-act=ftype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===ui.ftype))}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,a=age(),k=key(todayD());
+  if(act==='tab'){show(b.dataset.v,1)}
+  else if(act==='go-tl'){ui.dseg='time';renderDuties(a);show('duties',1);setTimeout(()=>{const n=document.querySelector('.tl-it.now');if(n)n.scrollIntoView({block:'center'})},30)}
+  else if(act==='dseg'){ui.dseg=b.dataset.s;renderDuties(a);if(ui.dseg==='time'){const n=document.querySelector('.tl-it.now');if(n)n.scrollIntoView({block:'center'})}}
+  else if(act==='log'){const s=dayS(k),d=+b.dataset.d,f=b.dataset.k;
+    if(f==='feeds'){if(d>0)s.feeds.push(Date.now());else s.feeds.pop()}
+    else if(f==='tummy')s.tummy=Math.max(0,s.tummy+d*5);
+    else s[f]=Math.max(0,s[f]+d);
+    renderLog(a);persist('day-'+k)}
+  else if(act==='duty'){const s=dayS(k);s.done=s.done||{};if(s.done[b.dataset.id])delete s.done[b.dataset.id];else s.done[b.dataset.id]=1;renderDuties(a);renderToday(a);persist('day-'+k)}
+  else if(act==='ms'){const id=b.dataset.id;if(S.ms[id])delete S.ms[id];else S.ms[id]=key(todayD());renderMs(a);renderToday(a);persist('milestones')}
+  else if(act==='mcat'){ui.mcat=b.dataset.c;renderMs(a)}
+  else if(act==='ms-reset'){ui.mview=null;renderMs(a)}
+  else if(act==='stage'){ui.stage=+b.dataset.i;renderWorld(a)}
+  else if(act==='tcat'){ui.tcat=b.dataset.c;renderTips(a)}
+  else if(act==='edit'){openSheet()}
+  else if(act==='close'){$('#sheet').hidden=true}
+  else if(act==='ios-close'){$('#ios').hidden=true}
+  else if(act==='ftype'){ui.ftype=b.dataset.f;setF()}
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#ios').hidden=true}});
+$('#pf').addEventListener('submit',e=>{
+  e.preventDefault();const birth=$('#pf-birth').value,due=$('#pf-due').value,bd=parseD(birth);
+  if(!bd){$('#pf-err').textContent='Please add the date of birth.';return}
+  if(bd>todayD()){$('#pf-err').textContent='Date of birth can\'t be in the future.';return}
+  if(due&&!parseD(due)){$('#pf-err').textContent='Please check the due date.';return}
+  S.profile={name:$('#pf-name').value.trim().slice(0,40)||'Baby',birth,due:due||'',feeding:ui.ftype};
+  $('#sheet').hidden=true;ui.mview=null;ui.stage=null;renderAll();persist('profile');
+});
+$('#ms-slider').addEventListener('input',e=>{ui.mview=+e.target.value;renderMs(age())});
+$('#tp-age').addEventListener('change',e=>{ui.tAge=e.target.checked;renderTips(age())});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let lastDay=key(todayD());
+setInterval(()=>{const k=key(todayD());if(k!==lastDay){lastDay=k;renderAll()}else renderLog(age())},60000);
+
+renderAll();show(location.hash.slice(1)||'today');
+if(!S.profile)setTimeout(openSheet,400);
+
+/* ---------- INSTALL ---------- */
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+const later=()=>{try{return +localStorage.getItem('ld-inst-later')>Date.now()}catch(e){return false}};
+function showInst(){if(standalone()||later())return;
+  if(deferred){$('#inst-sub').textContent='Add it to your home screen — works offline.';$('#inst').hidden=false}
+  else if(isIOS){$('#inst-sub').textContent='Add it to your home screen in 3 taps.';$('#inst-go').textContent='Show me';$('#inst').hidden=false}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInst()});
+window.addEventListener('appinstalled',()=>{$('#inst').hidden=true;deferred=null});
+$('#inst-go').addEventListener('click',async()=>{
+  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#inst').hidden=true}
+  else $('#ios').hidden=false});
+$('#inst-x').addEventListener('click',()=>{$('#inst').hidden=true;try{localStorage.setItem('ld-inst-later',String(Date.now()+3*DAY))}catch(e){}});
+$('#ios').addEventListener('click',e=>{if(e.target.id==='ios')$('#ios').hidden=true});
+showInst();
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
+
+
+}
+</script>
+</body>
+</html>
