@@ -151,7 +151,7 @@ lBad:"Nous ne trouvons pas ce nom d'utilisateur.",lNet:"Connexion impossible pou
 typing:"Coach écrit…",savedN:n=>n===1?"1 élément ajouté au dossier":n+" éléments ajoutés au dossier",
 sugs:["Comment se passent les repas et les couches ?","Ce sommeil est-il normal pour son âge ?","À quoi dois-je faire attention cette semaine ?","Je suis épuisée — des conseils pour moi ?"],
 recT:"Dossier de bébé",recP:"Tout ce que Coach a enregistré depuis vos conversations : poids, températures, visites, premières fois et plus.",recEmpty:"Rien pour l'instant. Dites à Coach par exemple « Elle pesait 4,3 kg à la clinique aujourd'hui » et ce sera enregistré ici.",
-remove:"Supprimer",removeQ:"Supprimer ?",coachErr:"Désolé, je n'ai pas pu répondre. Vérifiez votre connexion et réessayez.",
+remove:"Supprimer",coachOff:"Coach n'est pas encore activé — la clé IA doit encore être ajoutée au serveur. Le reste de l'application fonctionne et s'enregistre sur votre compte.",removeQ:"Supprimer ?",coachErr:"Désolé, je n'ai pas pu répondre. Vérifiez votre connexion et réessayez.",
 recTypes:{weight:"Poids",length:"Taille",head:"Tour de tête",temperature:"Température",symptom:"Symptôme",medicine:"Médicament",vaccine:"Vaccin",doctor_visit:"Visite médicale",sleep:"Sommeil",feeding:"Alimentation",milestone:"Étape",note:"Note"},
 instSub:"Ajoutez-la à votre écran d'accueil — fonctionne hors ligne.",instSubIOS:"Ajoutez-la à l'écran d'accueil en 3 gestes.",install:"Installer",showMe:"Montrez-moi",loc:"fr-FR"
 },

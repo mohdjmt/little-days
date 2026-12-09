@@ -584,7 +584,7 @@ const UI_EN={
  typing:'Coach is typing…',savedN:n=>n===1?'Saved 1 item to the record':'Saved '+n+' items to the record',
  sugs:['How are feeds and diapers looking?','Is this much sleep normal for baby\'s age?','What should I watch for this week?','I\'m exhausted — any tips for me?'],
  recT:'Baby\'s record',recP:'Everything Coach has saved from your chats: weights, temperatures, visits, firsts and more.',recEmpty:'Nothing here yet. Tell Coach things like “She weighed 4.3 kg at the clinic today” and they\'ll be saved here.',
- remove:'Remove',removeQ:'Remove?',coachErr:'Sorry, I couldn\'t answer just now. Check your connection and try again.',
+ remove:'Remove',coachOff:'Coach isn\'t switched on yet — the AI key still needs adding to the server. Everything else in the app works and is saved to your account.',removeQ:'Remove?',coachErr:'Sorry, I couldn\'t answer just now. Check your connection and try again.',
  recTypes:{weight:'Weight',length:'Length',head:'Head size',temperature:'Temperature',symptom:'Symptom',medicine:'Medicine',vaccine:'Vaccine',doctor_visit:'Doctor visit',sleep:'Sleep',feeding:'Feeding',milestone:'Milestone',note:'Note'},
  instSub:'Add it to your home screen — works offline.',instSubIOS:'Add it to your home screen in 3 taps.',install:'Install',showMe:'Show me',loc:undefined
 };
@@ -861,7 +861,7 @@ function updAcct(){const el=$('#acct');if(!el)return;el.hidden=!(API&&USER);if(e
 async function api(path,opts={},user=USER){
   const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json','X-User':user||''}});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok){const e=new Error(j.error||('http_'+r.status));e.status=r.status;throw e}
+  if(!r.ok){const e=new Error(j.error||('http_'+r.status));e.status=r.status;e.detail=String(j.detail||'');throw e}
   return j;
 }
 const payload=()=>({v:1,profile:S.profile,ms:S.ms,days:S.days,records:S.records,chat:S.chat.slice(-80),lang,updated:new Date().toISOString()});
@@ -962,7 +962,7 @@ async function sendChat(text){
     const recs=Array.isArray(j.records)?j.records.filter(r=>r&&r.id&&r.value):[];
     recs.forEach(r=>S.records.push({id:String(r.id),type:String(r.type||'note'),value:String(r.value),date:/^\d{4}-\d\d-\d\d$/.test(r.date||'')?r.date:key(todayD()),note:String(r.note||''),by:'coach',at:String(r.at||new Date().toISOString())}));
     const m={role:'assistant',content:String(j.reply||'…'),ts:Date.now()};if(recs.length)m.saved=recs.length;S.chat.push(m);
-  }catch(e){if(e.status===401){chatBusy=false;logout(true);return}S.chat.push({role:'assistant',content:U('coachErr'),ts:Date.now(),err:1})}
+  }catch(e){if(e.status===401){chatBusy=false;logout(true);return}S.chat.push({role:'assistant',content:U(/not_configured/.test(e.detail||'')?'coachOff':'coachErr'),ts:Date.now(),err:1})}
   chatBusy=false;renderCoach(age());scrollChat();persist();
 }
 function autoGrow(){const ta=$('#c-in');ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'}
