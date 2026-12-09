@@ -11,8 +11,11 @@
 //   USERS              text    Usernames allowed in, separated by commas, e.g.  Gozeee, Layla-mum
 //   DATA_REPO          text    owner/repo of the PRIVATE data repository, e.g.  mohdjmt/little-days-data
 //   ALLOWED_ORIGIN     text    Where the app lives:  https://mohdjmt.github.io
-//   ANTHROPIC_API_KEY  secret  Your key from console.anthropic.com
 //   GITHUB_TOKEN       secret  Fine-grained token with Contents: read & write on the data repo only
+//   Coach AI — add ONE of these keys (if both are set, OpenAI is used):
+//   OPENAI_API_KEY     secret  Your key from platform.openai.com  (GPT)
+//   OPENAI_MODEL       text    (optional) default gpt-6.2-sol
+//   ANTHROPIC_API_KEY  secret  Your key from console.anthropic.com (Claude)
 //   MODEL              text    (optional) Claude model, default claude-sonnet-5-5
 // ------------------------------------------------------------
 
@@ -45,8 +48,9 @@ export default {
           users: userList(env).length > 0,
           dataRepo: !!env.DATA_REPO,
           githubToken: !!env.GITHUB_TOKEN,
-          anthropicKey: !!env.ANTHROPIC_API_KEY,
+          coachKey: !!(env.OPENAI_API_KEY || env.ANTHROPIC_API_KEY),
         },
+        coach: env.OPENAI_API_KEY ? 'openai' : env.ANTHROPIC_API_KEY ? 'anthropic' : 'none',
       });
     }
 
@@ -84,7 +88,7 @@ export default {
       return json({ error: 'not_found' }, 404);
     } catch (e) {
       const msg = String((e && e.message) || e);
-      const status = msg.startsWith('anthropic_') ? 502 : 500;
+      const status = msg.startsWith('anthropic_') || msg.startsWith('openai_') || msg.startsWith('coach_') ? 502 : 500;
       return json({ error: status === 502 ? 'coach_unavailable' : 'server_error', detail: msg.slice(0, 200) }, status);
     }
   },
@@ -210,7 +214,8 @@ function cleanRecord(input, today) {
 }
 
 async function runCoach(env, messages, ctx, lang, today) {
-  if (!env.ANTHROPIC_API_KEY) throw new Error('anthropic_not_configured');
+  if (env.OPENAI_API_KEY) return runCoachOpenAI(env, messages, ctx, lang, today);
+  if (!env.ANTHROPIC_API_KEY) throw new Error('coach_not_configured');
   const system = systemPrompt(lang, ctx, today);
   const convo = messages.slice();
   const saved = [];
@@ -236,6 +241,49 @@ async function runCoach(env, messages, ctx, lang, today) {
         if (rec) saved.push(rec);
         return { type: 'tool_result', tool_use_id: u.id, content: rec ? 'Saved to the record.' : 'Not saved: type or value missing.' };
       }),
+    });
+  }
+  return { reply: lang === 'fr' ? "C'est noté." : 'Noted.', records: saved };
+}
+
+/* ---------- Coach on OpenAI (GPT) — Responses API ---------- */
+const OPENAI_TOOLS = TOOLS.map((t) => ({ type: 'function', name: t.name, description: t.description, parameters: t.input_schema }));
+
+function openaiText(out) {
+  return (Array.isArray(out) ? out : [])
+    .filter((o) => o && o.type === 'message')
+    .flatMap((o) => (Array.isArray(o.content) ? o.content : []))
+    .filter((c) => c && (c.type === 'output_text' || c.type === 'text') && typeof c.text === 'string')
+    .map((c) => c.text)
+    .join('\n')
+    .trim();
+}
+
+async function runCoachOpenAI(env, messages, ctx, lang, today) {
+  const instructions = systemPrompt(lang, ctx, today);
+  const saved = [];
+  let input = messages.map((m) => ({ role: m.role, content: m.content }));
+  let previous = null;
+  for (let round = 0; round < 4; round++) {
+    const body = { model: env.OPENAI_MODEL || 'gpt-6.2-sol', instructions, tools: OPENAI_TOOLS, input, max_output_tokens: 1500 };
+    if (previous) body.previous_response_id = previous;
+    const r = await fetch('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) throw new Error('openai_' + r.status + ' ' + (await r.text()).slice(0, 150));
+    const j = await r.json();
+    const out = Array.isArray(j.output) ? j.output : [];
+    const calls = out.filter((o) => o && o.type === 'function_call');
+    if (!calls.length) return { reply: openaiText(out) || (typeof j.output_text === 'string' ? j.output_text.trim() : ''), records: saved };
+    previous = j.id;
+    input = calls.map((c) => {
+      let args = {};
+      try { args = JSON.parse(c.arguments || '{}'); } catch {}
+      const rec = c.name === 'save_to_record' ? cleanRecord(args, today) : null;
+      if (rec) saved.push(rec);
+      return { type: 'function_call_output', call_id: c.call_id, output: rec ? 'Saved to the record.' : 'Not saved: type or value missing.' };
     });
   }
   return { reply: lang === 'fr' ? "C'est noté." : 'Noted.', records: saved };
