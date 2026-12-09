@@ -3,7 +3,7 @@
   "short_name": "Little Days",
   "description": "Daily duties, a day-by-day timeline, milestones, fun facts and tips for your newborn, based on your baby's age.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

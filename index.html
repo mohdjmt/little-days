@@ -76,6 +76,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </header>
 <style>
 .inst{background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:12px;padding:12px 16px}
+.inst[hidden]{display:none}
 .inst img{width:40px;height:40px;border-radius:10px;flex:none}
 .inst .t{flex:1;font-size:14px;line-height:1.35}
 .inst .t b{display:block;font-family:Fredoka,sans-serif;font-size:16px;font-weight:600}
@@ -407,6 +408,7 @@ nav button[aria-current=page]{color:var(--acc)}
       <button type="button" data-act="ftype" data-f="mixed" data-i18n="fMixed">Mixed</button>
     </div></div>
     <div class="acct" id="acct" hidden><div><span class="small mute" data-i18n="signedAs">Signed in as</span> <b id="acct-u"></b><div class="small mute" id="acct-s"></div></div><button type="button" class="btn ghost" data-act="logout" data-i18n="signOut">Sign out</button></div>
+    <button type="button" class="btn ghost" id="pf-inst" data-act="install" hidden data-i18n="instBtn" style="width:100%">Install the app</button>
     <div class="err" id="pf-err"></div>
     <div class="acts"><button type="button" class="btn ghost" data-act="close" data-i18n="cancel">Cancel</button><button class="btn" type="submit" data-i18n="save">Save</button></div>
     <p class="small mute" id="pf-note" data-i18n="pfNote">Everything stays private on this device — nothing is sent anywhere.</p>
@@ -791,7 +793,7 @@ function show(v,push){
   if(push&&location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){}}
   window.scrollTo(0,v==='coach'&&ui.cseg!=='rec'?document.body.scrollHeight:0);
 }
-function openSheet(){updAcct();
+function openSheet(){updAcct();updInstBtn();
   const p=S.profile||{};$('#pf-name').value=p.name||'';$('#pf-birth').value=p.birth||'';$('#pf-due').value=p.due||'';
   $('#pf-birth').max=key(todayD());ui.ftype=p.feeding||'breast';setF();$('#pf-err').textContent='';
   $('#sheet').hidden=false;setTimeout(()=>$('#pf-name').focus(),50);
@@ -821,7 +823,8 @@ document.addEventListener('click',e=>{
   else if(act==='tcat'){ui.tcat=b.dataset.c;renderTips(a)}
   else if(act==='edit'){openSheet()}
   else if(act==='close'){$('#sheet').hidden=true}
-  else if(act==='ios-close'){$('#ios').hidden=true}
+  else if(act==='ios-close'){$('#ios').hidden=true;flag('ld-inst-off',1);hideInst()}
+  else if(act==='install'){doInstall()}
   else if(act==='ftype'){ui.ftype=b.dataset.f;setF()}
   else if(act==='cseg'){ui.cseg=b.dataset.s;renderCoach(a);if(ui.cseg==='chat')scrollChat()}
   else if(act==='csug'){sendChat(b.textContent)}
@@ -975,23 +978,29 @@ applyStatic();renderAll();show(location.hash.slice(1)||'today');
 startFlow();
 
 /* ---------- INSTALL ---------- */
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function flag(k,set){try{if(set){localStorage.setItem(k,'1');return true}return localStorage.getItem(k)==='1'}catch(e){return false}}
+const standalone=()=>['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true||document.referrer.startsWith('android-app://')||/[?&]source=pwa\b/.test(location.search);
+if(standalone())flag('ld-installed',1);
+const isInstalled=()=>standalone()||flag('ld-installed');
 let deferred=null;
-const later=()=>{try{return +localStorage.getItem('ld-inst-later')>Date.now()}catch(e){return false}};
 function setInstText(){
   if(deferred||!isIOS){$('#inst-sub').textContent=U('instSub');$('#inst-go').textContent=U('install')}
   else{$('#inst-sub').textContent=U('instSubIOS');$('#inst-go').textContent=U('showMe')}
 }
-function showInst(){if(standalone()||later())return;
-  if(deferred||isIOS){setInstText();$('#inst').hidden=false}}
+function hideInst(){$('#inst').hidden=true}
+function updInstBtn(){const b=$('#pf-inst');if(b)b.hidden=isInstalled()||!(deferred||isIOS)}
+function showInst(){updInstBtn();if(isInstalled()||flag('ld-inst-off'))return hideInst();if(deferred||isIOS){setInstText();$('#inst').hidden=false}}
+async function doInstall(){
+  if(deferred){const d=deferred;deferred=null;hideInst();d.prompt();try{const c=await d.userChoice;if(c&&c.outcome==='accepted')flag('ld-installed',1)}catch(e){}updInstBtn()}
+  else{$('#sheet').hidden=true;$('#ios').hidden=false}
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInst()});
-window.addEventListener('appinstalled',()=>{$('#inst').hidden=true;deferred=null});
-$('#inst-go').addEventListener('click',async()=>{
-  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#inst').hidden=true}
-  else $('#ios').hidden=false});
-$('#inst-x').addEventListener('click',()=>{$('#inst').hidden=true;try{localStorage.setItem('ld-inst-later',String(Date.now()+3*DAY))}catch(e){}});
+window.addEventListener('appinstalled',()=>{flag('ld-installed',1);deferred=null;hideInst();updInstBtn()});
+$('#inst-go').addEventListener('click',doInstall);
+$('#inst-x').addEventListener('click',()=>{flag('ld-inst-off',1);hideInst()});
 $('#ios').addEventListener('click',e=>{if(e.target.id==='ios')$('#ios').hidden=true});
+try{matchMedia('(display-mode: standalone)').addEventListener('change',()=>{if(standalone()){flag('ld-installed',1);hideInst()}})}catch(e){}
 showInst();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
