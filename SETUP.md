@@ -59,6 +59,15 @@ Use **one** of these. If you already have OpenAI (GPT) API credits, use option 1
    Optional: add `OPENAI_MODEL` (Text) to choose a different GPT model. The default is `gpt-6.2-sol`.
 6. Send that address to Claude (it isn't secret). It goes into `config.js` and turns on accounts and Coach.
 
+## Free stand-in for Coach (no key)
+Until the OpenAI key is added, Coach can run on Cloudflare's built-in AI, which is free up to a daily allowance:
+1. In Cloudflare, open **little-days-api → Settings → Bindings → + Add → Workers AI**. Set the **Variable name** to `AI`, then tap **Deploy**.
+2. Open **Edit code**, replace everything with the latest
+   https://github.com/mohdjmt/little-days/blob/main/server/worker.js and tap **Deploy**.
+3. `/api/health` should now show `"coach":"cloudflare"`.
+
+When you later add `OPENAI_API_KEY`, Coach switches to GPT automatically. You can leave the `AI` binding in place.
+
 ---
 
 ## Day to day

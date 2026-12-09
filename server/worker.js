@@ -17,6 +17,9 @@
 //   OPENAI_MODEL       text    (optional) default gpt-6.2-sol
 //   ANTHROPIC_API_KEY  secret  Your key from console.anthropic.com (Claude)
 //   MODEL              text    (optional) Claude model, default claude-sonnet-5-5
+//   Free stand-in with no key: add a Workers AI binding named AI (Settings → Bindings).
+//   It is used only when neither key above is set.
+//   WORKERS_AI_MODEL   text    (optional) default @cf/meta/llama-3.3-70b-instruct-fp8-fast
 // ------------------------------------------------------------
 
 const MAX_BODY = 600000;
@@ -48,9 +51,9 @@ export default {
           users: userList(env).length > 0,
           dataRepo: !!env.DATA_REPO,
           githubToken: !!env.GITHUB_TOKEN,
-          coachKey: !!(env.OPENAI_API_KEY || env.ANTHROPIC_API_KEY),
+          coachKey: !!(env.OPENAI_API_KEY || env.ANTHROPIC_API_KEY || env.AI),
         },
-        coach: env.OPENAI_API_KEY ? 'openai' : env.ANTHROPIC_API_KEY ? 'anthropic' : 'none',
+        coach: env.OPENAI_API_KEY ? 'openai' : env.ANTHROPIC_API_KEY ? 'anthropic' : env.AI ? 'cloudflare' : 'none',
       });
     }
 
@@ -88,7 +91,7 @@ export default {
       return json({ error: 'not_found' }, 404);
     } catch (e) {
       const msg = String((e && e.message) || e);
-      const status = msg.startsWith('anthropic_') || msg.startsWith('openai_') || msg.startsWith('coach_') ? 502 : 500;
+      const status = /^(anthropic_|openai_|coach_|workersai_)/.test(msg) ? 502 : 500;
       return json({ error: status === 502 ? 'coach_unavailable' : 'server_error', detail: msg.slice(0, 200) }, status);
     }
   },
@@ -215,6 +218,7 @@ function cleanRecord(input, today) {
 
 async function runCoach(env, messages, ctx, lang, today) {
   if (env.OPENAI_API_KEY) return runCoachOpenAI(env, messages, ctx, lang, today);
+  if (!env.ANTHROPIC_API_KEY && env.AI) return runCoachWorkersAI(env, messages, ctx, lang, today);
   if (!env.ANTHROPIC_API_KEY) throw new Error('coach_not_configured');
   const system = systemPrompt(lang, ctx, today);
   const convo = messages.slice();
@@ -287,4 +291,38 @@ async function runCoachOpenAI(env, messages, ctx, lang, today) {
     });
   }
   return { reply: lang === 'fr' ? "C'est noté." : 'Noted.', records: saved };
+}
+
+/* ---------- Coach on Cloudflare Workers AI (free, no key) ---------- */
+// Records are requested as a tagged JSON line, which is parsed out and never shown.
+const RECORD_TAG = 'RECORD_JSON:';
+async function runCoachWorkersAI(env, messages, ctx, lang, today) {
+  const system =
+    systemPrompt(lang, ctx, today).replace(/call save_to_record once per fact, then briefly confirm what you saved/, 'briefly confirm what you saved') +
+    `\n\nSaving facts: when the parent states a concrete fact worth keeping, add at the very END of your reply one line per fact, exactly like:\n${RECORD_TAG} {"type":"weight","value":"4.2 kg","date":"${today}","note":""}\ntype must be one of: ${RECORD_TYPES.join(', ')}. Only facts the parent actually stated. Never mention these lines.`;
+  let j;
+  try {
+    j = await env.AI.run(env.WORKERS_AI_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
+      messages: [{ role: 'system', content: system }, ...messages.slice(-12)],
+      max_tokens: 900,
+    });
+  } catch (e) {
+    throw new Error('workersai_' + String((e && e.message) || e).slice(0, 120));
+  }
+  let text = String((j && (j.response ?? (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content))) || '');
+  const saved = [];
+  text = text
+    .split('\n')
+    .filter((line) => {
+      const i = line.indexOf(RECORD_TAG);
+      if (i < 0) return true;
+      try {
+        const rec = cleanRecord(JSON.parse(line.slice(i + RECORD_TAG.length).trim()), today);
+        if (rec) saved.push(rec);
+      } catch {}
+      return false;
+    })
+    .join('\n')
+    .trim();
+  return { reply: text || (lang === 'fr' ? "C'est noté." : 'Noted.'), records: saved };
 }
