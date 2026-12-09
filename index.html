@@ -137,6 +137,42 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="sec-h"><h2 data-i18n="hLog">Today's log</h2><span class="small mute" id="log-date"></span></div>
     <div class="log" id="log"></div>
+    <style>
+    .hist .chips{padding-top:0}
+    .h-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+    .h-rng{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+    .h-rng button{border:0;background:none;min-height:36px;padding:0 12px;border-radius:9px;font-weight:800;font-size:13px}
+    .h-rng button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+    .h-stat b{font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;line-height:1}
+    .h-stat span{font-size:13px;color:var(--mute);font-weight:700;display:block}
+    .h-chart{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);margin-top:22px}
+    .h-bar{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0}
+    .h-bar i{display:block;width:100%;border-radius:4px 4px 0 0;background:var(--c);min-height:0}
+    .h-bar.today i{opacity:.5}
+    .h-bar[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+    .h-avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mute);pointer-events:none}
+    .h-max{position:absolute;left:0;top:-20px;font-size:12px;color:var(--mute);font-weight:700}
+    .h-ticks{display:flex;gap:2px;font-size:11px;color:var(--mute);font-weight:700;margin-top:4px}
+    .h-ticks span{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible}
+    .h-read{min-height:1.5em;margin-top:8px;font-weight:700;font-size:14px}
+    .h-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:48px;align-items:center}
+    .h-row:first-child{border-top:0}
+    .h-row b{white-space:nowrap}
+    .h-row span{font-size:13.5px;color:var(--mute);text-align:right}
+    .ds-r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+    .ds-r .l{flex:1;font-weight:800;display:flex;align-items:center;gap:8px}
+    .ds-r .v{font-family:Fredoka,sans-serif;font-size:24px;min-width:2.5em;text-align:center}
+    .ds-r button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:18px}
+    </style>
+    <div class="sec-h"><h2 data-i18n="hHist">History</h2><span class="small mute" data-i18n="histHint">Tap a day to fix its numbers</span></div>
+    <div class="card hist">
+      <div class="chips" id="h-met"></div>
+      <div class="h-top"><div class="h-stat" id="h-stat"></div><div class="h-rng" role="group" aria-label="Range"><button data-act="hr" data-r="7" data-i18n="r7">7 days</button><button data-act="hr" data-r="30" data-i18n="r30">30 days</button></div></div>
+      <div class="h-chart" id="h-chart"></div>
+      <div class="h-ticks" id="h-ticks" aria-hidden="true"></div>
+      <div class="h-read" id="h-read" aria-live="polite"></div>
+    </div>
+    <div class="card" id="h-list"></div>
     <div class="sec-h"><h2 data-i18n="hFocus">Today's focus</h2><button class="link" data-act="go-tl" data-i18n="fullTl">Full timeline</button></div>
     <div class="card focus" id="focus"></div>
     <div class="sec-h"><h2 data-i18n="hDuties">Duties</h2><button class="link" data-act="tab" data-v="duties" data-i18n="openList">Open checklist</button></div>
@@ -415,6 +451,14 @@ nav button[aria-current=page]{color:var(--acc)}
   </form>
 </div>
 
+<div class="sheet" id="daysheet" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="ds-t">
+    <h2 id="ds-t"></h2>
+    <div id="ds-rows" style="margin-top:10px"></div>
+    <div class="acts"><button type="button" class="btn" data-act="ds-close" data-i18n="done">Done</button></div>
+  </div>
+</div>
+
 <div class="sheet" id="ios" hidden>
   <div class="box ios" role="dialog" aria-modal="true" aria-labelledby="ios-t">
     <h2 id="ios-t" data-i18n="iosT">Add Little Days to your iPhone</h2>
@@ -581,7 +625,7 @@ const UI_EN={
  errBirth:'Please add the date of birth.',errFuture:'Date of birth can\'t be in the future.',errDue:'Please check the due date.',
  baby:'Baby',yourBaby:'Your baby',baby2:'baby',
  yearProg:n=>'Year '+n+' progress',yearDot:n=>'Year '+n+' · ',dayW:'Day',pctYear:(p,n)=>p+'% of year '+n,
- syncOk:'Saved to your account',pfNoteAcct:'Saved privately to your account, so it is there on any phone you sign in on.',syncBusy:'Saving…',syncOff:'Offline — will save when connected',
+ syncOk:'Saved to your account',avgDay:'Average a day',todaySoFar:'Today so far',noEntry:'nothing logged',todayW:'Today',noHist:'Nothing logged yet. Use the buttons above and your days will build up here.',rowTxt:(f,w,p,t)=>f+' feeds · '+w+' wet · '+p+' poop · '+t+' min',pfNoteAcct:'Saved privately to your account, so it is there on any phone you sign in on.',syncBusy:'Saving…',syncOff:'Offline — will save when connected',
  lBad:'We couldn\'t find that username.',lNet:'Can\'t connect right now. Check your internet and try again.',
  typing:'Coach is typing…',savedN:n=>n===1?'Saved 1 item to the record':'Saved '+n+' items to the record',
  sugs:['How are feeds and diapers looking?','Is this much sleep normal for baby\'s age?','What should I watch for this week?','I\'m exhausted — any tips for me?'],
@@ -637,7 +681,7 @@ loadLocal();
 const ui={view:'today',dseg:'check',mcat:'all',mview:null,stage:null,tcat:'all',tAge:true,ftype:'breast'};
 
 function saveLocal(){
-  const ks=Object.keys(S.days).sort();while(ks.length>60)delete S.days[ks.shift()];
+  const ks=Object.keys(S.days).sort();while(ks.length>730)delete S.days[ks.shift()];
   if(S.chat.length>120)S.chat=S.chat.slice(-120);
   try{localStorage.setItem(lsKey(),JSON.stringify(S))}catch(e){}
 }
@@ -701,7 +745,7 @@ function renderToday(a){
   $('#ring').innerHTML=ring(a.days);
   const ti=tlIdx(a.days),t=tTx(ti),si=Math.max(0,stageOf(a.cdays)),st=sTx(si);
   $('#hero-txt').innerHTML=`<h1>${esc(U('isOld')(nm(a),fmtAge(a.days)))}</h1><p><b>${esc(t[0])}:</b> ${esc(t[1])}</p><p class="small mute">${esc(U('stage'))}${esc(st.n)} · ${esc(st.r)}</p>`;
-  renderLog(a);
+  renderLog(a);renderHist(a);
   $('#focus').innerHTML=`<h3>${esc(t[0])} · ${esc(t[1])}</h3><ul>${t[2].map(i=>'<li>'+esc(i)+'</li>').join('')}</ul>`;
   const list=duties(a),k=key(todayD()),dn=(S.days[k]||{done:{}}).done||{},c=list.filter(d=>dn[d[0]]).length;
   $('#dprog').innerHTML=`<b>${esc(U('doneToday')(c,list.length))}</b><div class="bar"><i style="width:${list.length?c/list.length*100:0}%"></i></div><span class="small mute">${esc(c===list.length?U('allDone'):U('tickHint'))}</span>`;
@@ -814,7 +858,7 @@ document.addEventListener('click',e=>{
     if(f==='feeds'){if(d>0)s.feeds.push(Date.now());else s.feeds.pop()}
     else if(f==='tummy')s.tummy=Math.max(0,s.tummy+d*5);
     else s[f]=Math.max(0,s[f]+d);
-    renderLog(a);persist()}
+    renderLog(a);renderHist(a);persist()}
   else if(act==='duty'){const s=dayS(k);s.done=s.done||{};if(s.done[b.dataset.id])delete s.done[b.dataset.id];else s.done[b.dataset.id]=1;renderDuties(a);renderToday(a);persist()}
   else if(act==='ms'){const id=b.dataset.id;if(S.ms[id])delete S.ms[id];else S.ms[id]=key(todayD());renderMs(a);renderToday(a);persist()}
   else if(act==='mcat'){ui.mcat=b.dataset.c;renderMs(a)}
@@ -826,13 +870,23 @@ document.addEventListener('click',e=>{
   else if(act==='ios-close'){$('#ios').hidden=true;flag('ld-inst-off',1);hideInst()}
   else if(act==='install'){doInstall()}
   else if(act==='ftype'){ui.ftype=b.dataset.f;setF()}
+  else if(act==='hm'){ui.hm=b.dataset.m;renderHist(a)}
+  else if(act==='hr'){ui.hr=+b.dataset.r;ui.hsel=null;renderHist(a)}
+  else if(act==='hbar'){ui.hsel=b.dataset.k;renderHist(a)}
+  else if(act==='hday'){openDay(b.dataset.k)}
+  else if(act==='dlog'){const s2=dayS(b.dataset.k),d=+b.dataset.d,f=b.dataset.f;
+    if(f==='feeds'){if(d>0){const p=parseD(b.dataset.k);s2.feeds.push(b.dataset.k===k?Date.now():p.getTime()+12*36e5+s2.feeds.length*6e4);s2.feeds.sort((x,y)=>x-y)}else s2.feeds.pop()}
+    else if(f==='tummy')s2.tummy=Math.max(0,(s2.tummy||0)+d*5);else s2[f]=Math.max(0,(s2[f]||0)+d);
+    openDay(b.dataset.k);renderLog(a);renderHist(a);persist()}
+  else if(act==='ds-close'){$('#daysheet').hidden=true}
   else if(act==='cseg'){ui.cseg=b.dataset.s;renderCoach(a);if(ui.cseg==='chat')scrollChat()}
   else if(act==='csug'){sendChat(b.textContent)}
   else if(act==='rec-del'){if(b.dataset.confirm){S.records=S.records.filter(r=>r.id!==b.dataset.id);renderCoach(a);persist()}else{b.dataset.confirm='1';b.textContent=U('removeQ');setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent=U('remove')}},3000)}}
   else if(act==='logout'){logout()}
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#ios').hidden=true}});
+$('#daysheet').addEventListener('click',e=>{if(e.target.id==='daysheet')$('#daysheet').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#daysheet').hidden=true;$('#ios').hidden=true}});
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();const birth=$('#pf-birth').value,due=$('#pf-due').value,bd=parseD(birth);
   if(!bd){$('#pf-err').textContent=U('errBirth');return}
@@ -944,6 +998,8 @@ function buildContext(){
     L.push('Born: '+p.birth+' — age '+fmtAge(a.days)+(a.early?' (born '+Math.round(a.early/7)+' weeks early; corrected age '+(a.before?'before due date':fmtAge(a.cdays))+')':''));
     L.push('Feeding: '+(p.feeding||'not given'));
     const tl=TL[tlIdx(a.days)];L.push('Current stage in the app timeline: '+tl[2]+' — '+tl[3]);
+    {const keys=[];for(let i=1;i<=30;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),x=S.days[key(d)];if(x)keys.push(x)}
+     if(keys.length){const av=f=>(keys.reduce((s,x)=>s+(f==='feeds'?(x.feeds||[]).length:(x[f]||0)),0)/keys.length).toFixed(1);L.push('Averages over the last '+keys.length+' logged days (before today): '+av('feeds')+' feeds, '+av('wet')+' wet, '+av('dirty')+' poops, '+av('tummy')+' tummy-time min per day')}}
     L.push('Daily logs (feeds / wet diapers / poops / tummy-time minutes), last 7 days:');
     for(let i=0;i<7;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),k=key(d),x=S.days[k];if(!x)continue;
       L.push('- '+k+(i===0?' (today)':'')+': '+(x.feeds||[]).length+' feeds'+((x.feeds||[]).length?' at '+(x.feeds||[]).slice(-10).map(hm).join(', '):'')+' / '+(x.wet||0)+' wet / '+(x.dirty||0)+' poops / '+(x.tummy||0)+' min; duties ticked: '+Object.keys(x.done||{}).length)}
@@ -972,6 +1028,37 @@ function autoGrow(){const ta=$('#c-in');ta.style.height='auto';ta.style.height=M
 $('#compose').addEventListener('submit',e=>{e.preventDefault();const v=$('#c-in').value;$('#c-in').value='';autoGrow();sendChat(v)});
 $('#c-in').addEventListener('input',autoGrow);
 $('#c-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('#compose').requestSubmit()}});
+
+
+/* ---------- HISTORY ---------- */
+ui.hm='feeds';ui.hr=7;ui.hsel=null;
+const HM={feeds:['feed','#14a090'],wet:['diaper','#a77d55'],dirty:['diaper','#8a5a2b'],tummy:['play','#ee8420']};
+const hLabel=m=>U(m==='feeds'?'feeds':m==='wet'?'wet':m==='dirty'?'poop':'tummy');
+const hVal=(x,m)=>!x?null:m==='feeds'?(x.feeds||[]).length:(x[m]||0);
+const numF=v=>Number(v).toLocaleString(U('loc'),{maximumFractionDigits:1});
+function renderHist(a){
+  const m=ui.hm,n=ui.hr,t=todayD(),tk=key(t),col=HM[m][1];
+  $('#h-met').innerHTML=Object.keys(HM).map(x=>`<button class="chip" data-act="hm" data-m="${x}" aria-pressed="${x===m}"><span class="dot" style="background:${HM[x][1]}"></span>${esc(hLabel(x))}</button>`).join('');
+  document.querySelectorAll('[data-act=hr]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===n)));
+  const days=[];for(let i=n-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);days.push({d,k:key(d),v:hVal(S.days[key(d)],m)})}
+  const past=days.filter(x=>x.k!==tk&&x.v!==null),avg=past.length?past.reduce((s,x)=>s+x.v,0)/past.length:null;
+  const max=Math.max(1,...days.map(x=>x.v||0)),todayV=hVal(S.days[tk],m)||0,unit=m==='tummy'?' min':'';
+  $('#h-stat').innerHTML=avg===null?`<b>${esc(numF(todayV))}${unit}</b><span>${esc(U('todaySoFar'))}</span>`:`<b>${esc(numF(avg))}${unit}</b><span>${esc(U('avgDay'))} · ${esc(U('todaySoFar'))}: ${esc(numF(todayV))}${unit}</span>`;
+  if(!ui.hsel||!days.some(x=>x.k===ui.hsel))ui.hsel=tk;
+  $('#h-chart').innerHTML=`<span class="h-max">${esc(numF(max))}${unit}</span>`+(avg!==null?`<span class="h-avg" style="bottom:${avg/max*100}%"></span>`:'')+
+    days.map(x=>`<button class="h-bar${x.k===tk?' today':''}" style="--c:${col}" data-act="hbar" data-k="${x.k}" aria-pressed="${x.k===ui.hsel}" aria-label="${esc(fmtDate(x.d,{weekday:'short',day:'numeric',month:'short'})+': '+(x.v===null?'—':x.v+unit))}"><i style="height:${x.v?x.v/max*100:0}%"></i></button>`).join('');
+  $('#h-ticks').innerHTML=days.map((x,i)=>`<span>${n===7?esc(fmtDate(x.d,{weekday:'narrow'})):(i%7===(n-1)%7?esc(String(x.d.getDate())):'')}</span>`).join('');
+  const sel=days.find(x=>x.k===ui.hsel);
+  $('#h-read').textContent=fmtDate(sel.d,{weekday:'long',day:'numeric',month:'short'})+': '+(sel.v===null?U('noEntry'):numF(sel.v)+unit+' '+(m==='tummy'?'':hLabel(m).toLowerCase()));
+  const rows=days.slice().reverse().filter(x=>S.days[x.k]||x.k===tk);
+  $('#h-list').innerHTML=rows.length?rows.map(x=>{const s=S.days[x.k]||{};return `<button class="h-row" data-act="hday" data-k="${x.k}"><b>${esc(x.k===tk?U('todayW'):fmtDate(x.d,{weekday:'short',day:'numeric',month:'short'}))}</b><span>${esc(U('rowTxt')((s.feeds||[]).length,s.wet||0,s.dirty||0,s.tummy||0))}</span></button>`}).join(''):`<p class="mute small">${esc(U('noHist'))}</p>`;
+}
+function openDay(k){
+  const d=parseD(k),s=S.days[k]||{feeds:[],wet:0,dirty:0,tummy:0};
+  $('#ds-t').textContent=fmtDate(d,{weekday:'long',day:'numeric',month:'long'});
+  $('#ds-rows').innerHTML=Object.keys(HM).map(m=>`<div class="ds-r"><span class="l"><span class="dot" style="background:${HM[m][1]}"></span>${esc(hLabel(m))}</span><button type="button" data-act="dlog" data-k="${k}" data-f="${m}" data-d="-1" aria-label="${esc(U('undo')+' '+hLabel(m))}">−</button><span class="v">${hVal(s,m)||0}${m==='tummy'?'<small style="font-size:13px"> min</small>':''}</span><button type="button" data-act="dlog" data-k="${k}" data-f="${m}" data-d="1" aria-label="${esc('+ '+hLabel(m))}">+</button></div>`).join('');
+  $('#daysheet').hidden=false;
+}
 
 /* ---------- START ---------- */
 applyStatic();renderAll();show(location.hash.slice(1)||'today');
